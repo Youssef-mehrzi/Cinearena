@@ -1,0 +1,3226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arena Live PRO — SPORTS &amp; TV HUB</title>
+  <style id="al-core-styles">
+    :root {
+      --bg-app: #090b10;
+      --bg-surface: #10141d;
+      --bg-card: #151a26;
+      --bg-card-hover: #1b2232;
+      --bg-input: #0c1017;
+      --text-primary: #f4f6fa;
+      --text-secondary: #a5b0c5;
+      --text-muted: #738099;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent-red: #e11d48;
+      --accent-red-hover: #be123c;
+      --accent-red-soft: rgba(225, 29, 72, 0.16);
+      --accent-gold: #f5b82e;
+      --accent-gold-soft: rgba(245, 184, 46, 0.16);
+      --status-live: #ef4444;
+      --status-ok: #10b981;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Compatibility aliases for modular Arena Live sections */
+      --al-bg-panel: var(--bg-surface);
+      --al-bg-card: var(--bg-card);
+      --al-bg-input: var(--bg-input);
+      --al-border-subtle: var(--border-color);
+      --al-text-main: var(--text-primary);
+      --al-text-muted: var(--text-secondary);
+      --al-accent: var(--accent-red);
+      --al-accent-soft: var(--accent-red-soft);
+      --al-purple-400: var(--accent-gold);
+      --al-red-400: #fb7185;
+      --al-mono: var(--font-mono);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f3f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-card-hover: #eef2f7;
+      --bg-input: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Hide extra logo images inside brand links while keeping clean text branding */
+    .footime-logo,
+    .al-brand-icon,
+    .al-logo-img,
+    .al-brand img,
+    .footime-brand img {
+      display: none !important;
+    }
+
+    /* Top Header & Navigation */
+    .al-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 20, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] .al-header {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .al-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .al-brand {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .al-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .al-brand-arena {
+      color: var(--text-primary);
+    }
+
+    .al-brand-live {
+      color: var(--accent-red);
+    }
+
+    .al-brand-pro {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 184, 46, 0.45);
+      text-transform: uppercase;
+    }
+
+    .al-brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .al-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .al-nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      min-height: 38px;
+      white-space: nowrap;
+    }
+
+    .al-nav-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    .al-nav-btn.is-active {
+      color: #ffffff;
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Main Layout */
+    .al-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 16px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .al-view[hidden] {
+      display: none !important;
+    }
+
+    .al-panel,
+    .al-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .al-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.015);
+      flex-wrap: wrap;
+    }
+
+    .al-panel-head h1,
+    .al-panel-head h2,
+    .al-panel-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .al-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 184, 46, 0.35);
+      white-space: nowrap;
+    }
+
+    .al-badge-live {
+      background: var(--accent-red-soft);
+      color: #fda4af;
+      border-color: rgba(225, 29, 72, 0.4);
+    }
+
+    .al-panel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Forms & Controls */
+    .al-params-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .al-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .al-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .al-input,
+    .al-select,
+    .al-textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      min-height: 40px;
+    }
+
+    .al-input:focus,
+    .al-select:focus,
+    .al-textarea:focus {
+      outline: 2px solid rgba(245, 184, 46, 0.45);
+      outline-offset: 1px;
+    }
+
+    .al-row,
+    .al-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .al-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .al-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .al-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .al-btn:active {
+      transform: scale(0.99);
+    }
+
+    .al-btn.is-active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .al-btn-gold {
+      background: var(--accent-gold-soft);
+      border-color: rgba(245, 184, 46, 0.45);
+      color: var(--accent-gold);
+    }
+
+    /* Live Player Stage */
+    .al-player-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #05070b;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .al-player-stage iframe,
+    .al-player-stage video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .al-player-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(5, 7, 11, 0.86);
+      color: var(--text-primary);
+      z-index: 2;
+    }
+
+    .al-player-overlay[hidden] {
+      display: none;
+    }
+
+    /* Grids & Cards */
+    .al-matches-grid,
+    .al-channels-grid,
+    #alReplaysGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .al-match-card,
+    .al-ch-card,
+    .al-replay-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .al-match-card:hover,
+    .al-ch-card:hover,
+    .al-replay-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .al-match-top,
+    .al-ch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .al-teams-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .al-team-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .al-team-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .al-score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--accent-gold);
+      white-space: nowrap;
+    }
+
+    .al-ch-name,
+    .al-replay-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .al-ch-q {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-red-soft);
+      color: #fda4af;
+      white-space: nowrap;
+    }
+
+    .al-ch-meta,
+    .al-replay-comp {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .al-replay-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #06080d;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .al-replay-frame iframe,
+    .al-replay-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .al-replay-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .al-status-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      word-break: break-word;
+    }
+
+    .al-status-error {
+      color: var(--al-red-400);
+    }
+
+    .al-empty {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    /* Mobile Bottom Navigation */
+    .al-mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .al-header-inner {
+        padding: 10px 14px;
+      }
+
+      .al-nav {
+        display: none;
+      }
+
+      .al-mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: rgba(16, 20, 29, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-color);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+
+      [data-theme="light"] .al-mobile-nav {
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .al-mobile-nav-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 8px 4px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        min-height: 44px;
+      }
+
+      .al-mobile-nav-btn.is-active {
+        color: #ffffff;
+        background: var(--accent-red);
+      }
+
+      .al-container {
+        padding-bottom: 84px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="al-header" id="top">
+    <div class="al-header-inner">
+      <a href="#studio" class="al-brand" data-nav="studio" aria-label="Arena Live PRO — SPORTS & TV HUB">
+        <span class="al-brand-row">
+          <span class="al-brand-arena">Arena</span>
+          <span class="al-brand-live">Live</span>
+          <span class="al-brand-pro">PRO</span>
+        </span>
+        <span class="al-brand-sub">SPORTS &amp; TV HUB</span>
+      </a>
+
+      <nav class="al-nav" aria-label="Primary Navigation">
+        <button type="button" class="al-nav-btn is-active" data-nav="studio" id="navStudioBtn">Live Studio</button>
+        <button type="button" class="al-nav-btn" data-nav="matches" id="navMatchesBtn">Match Center</button>
+        <button type="button" class="al-nav-btn" data-nav="channels" id="navChannelsBtn">Chaines TV</button>
+        <button type="button" class="al-nav-btn" data-nav="replays" id="navReplaysBtn">Replays</button>
+        <button type="button" class="al-nav-btn" data-nav="settings" id="navSettingsBtn">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="al-container" id="mainContent">
+    <!-- =====================================================================
+         VIEW 1: LIVE STUDIO & PLAYER
+         ===================================================================== -->
+    <section id="studio" class="al-view" aria-label="Live Broadcast Studio">
+      <div class="al-panel">
+        <div class="al-panel-head">
+          <h2 id="alStudioTitle">Arena Live — Broadcast Studio</h2>
+          <div class="al-btn-group">
+            <span class="al-badge al-badge-live" id="alStreamStateBadge">STANDBY</span>
+            <button type="button" class="al-btn" id="alFullscreenBtn">Fullscreen</button>
+            <button type="button" class="al-btn" id="alStopStreamBtn">Clear Player</button>
+          </div>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-player-stage" id="alPlayerStage">
+            <iframe
+              id="alMainPlayer"
+              src="about:blank"
+              title="Arena Live Broadcast Player"
+              allowfullscreen
+              referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+            ></iframe>
+            <video
+              id="alDirectVideoPlayer"
+              controls
+              playsinline
+              preload="metadata"
+              style="display: none;"
+            ></video>
+            <div class="al-player-overlay" id="alPlayerOverlay">
+              <div id="alOverlayText" style="font-size: 0.92rem; font-weight: 600;">
+                No authorized stream or replay loaded yet. Select a channel, match, or paste a verified URL below.
+              </div>
+              <div class="al-btn-group">
+                <button type="button" class="al-btn is-active" id="alFocusSourceBtn">Load Source URL</button>
+                <button type="button" class="al-btn" id="alGoChannelsFromOverlay">Open Chaines TV</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="al-form-row">
+            <input
+              type="url"
+              id="alQuickStreamInput"
+              class="al-input"
+              placeholder="Paste authorized stream embed URL or direct video URL (https://...)"
+              aria-label="Stream or video URL"
+            />
+            <select id="alPlayerModeSelect" class="al-select" style="max-width: 190px;" aria-label="Player mode">
+              <option value="auto">Auto (Embed / Video)</option>
+              <option value="iframe">Iframe Embed</option>
+              <option value="video">Direct Video File</option>
+            </select>
+            <button type="button" class="al-btn is-active" id="alLoadStreamBtn">Play Stream</button>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group" id="alSourcePresetsBar">
+              <span style="font-size: 0.78rem; color: var(--text-secondary);">Active Sources:</span>
+              <span class="al-status-text" id="alActiveSourceLabel">None selected</span>
+            </div>
+            <span class="al-status-text" id="alPlayerStatus">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 17: Backup Servers & Match Clock Tracker -->
+      <section id="part-17-servers-clock" class="al-panel" aria-label="Backup Servers & Match Clock Tracker">
+        <div class="al-panel-head">
+          <h2>Backup Stream Servers &amp; Match Clock Tracker</h2>
+          <span class="al-badge">Part 17 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Stream Backup Server Failover</h3>
+              <span class="al-badge">Failover</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-params-grid">
+                <div class="al-field">
+                  <label for="alP17ServerA">Server 1 URL (Primary Embed)</label>
+                  <input type="url" id="alP17ServerA" class="al-input" placeholder="https://..." />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP17ServerB">Server 2 URL (Backup Embed)</label>
+                  <input type="url" id="alP17ServerB" class="al-input" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div class="al-row">
+                <div class="al-btn-group">
+                  <button type="button" class="al-btn is-active" id="alP17UseServerA">Switch to Server 1</button>
+                  <button type="button" class="al-btn" id="alP17UseServerB">Switch to Server 2</button>
+                  <button type="button" class="al-btn" id="alP17BlankPlayer">Blank Player</button>
+                </div>
+
+                <span id="alP17ServerStatus" class="al-status-text">
+                  Active server: Standby (about:blank)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Match Clock &amp; Period Marker</h3>
+              <span class="al-badge" id="alP17PeriodBadge">1ST HALF</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-row">
+                <div style="font-size: 1.4rem; font-weight: 700; font-family: var(--font-mono);" id="alP17ClockDisplay">
+                  00:00
+                </div>
+
+                <div class="al-btn-group">
+                  <button type="button" class="al-btn is-active" id="alP17StartClock">Start</button>
+                  <button type="button" class="al-btn" id="alP17PauseClock">Pause</button>
+                  <button type="button" class="al-btn" id="alP17ResetClock">Reset</button>
+                  <button type="button" class="al-btn" id="alP17ToggleHalf">Toggle 1H / 2H</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 13: Match Timeline & Tactical Lineup -->
+      <section id="part-13-timeline-lineup" class="al-panel" aria-label="Match Timeline & Tactical Lineup">
+        <div class="al-panel-head">
+          <h2>Match Timeline &amp; Tactical Lineup Board</h2>
+          <span class="al-badge">Part 13 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Key Match Moments &amp; Clip Slots</h3>
+              <span class="al-badge">Timeline</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-form-row">
+                <input
+                  type="text"
+                  id="alP13MinuteInput"
+                  class="al-input"
+                  style="max-width: 130px;"
+                  placeholder="Min (e.g. 78')"
+                  aria-label="Match minute"
+                />
+                <input
+                  type="text"
+                  id="alP13EventInput"
+                  class="al-input"
+                  placeholder="Moment note (e.g. Goal — Equalizer)"
+                  aria-label="Match moment note"
+                />
+                <input
+                  type="url"
+                  id="alP13ClipUrlInput"
+                  class="al-input"
+                  placeholder="Optional clip URL (https://...)"
+                  aria-label="Moment clip URL"
+                />
+                <button type="button" class="al-btn is-active" id="alP13AddMomentBtn">Add Moment</button>
+              </div>
+
+              <div class="al-channels-grid" id="alP13MomentsGrid"></div>
+            </div>
+          </div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Tactical Setup &amp; Starting XI Notes</h3>
+              <span class="al-badge">Lineup</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-params-grid">
+                <div class="al-field">
+                  <label for="alP13HomeFormation">Home Formation &amp; Key XI</label>
+                  <input type="text" id="alP13HomeFormation" class="al-input" placeholder="e.g. 4-3-3" />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP13AwayFormation">Away Formation &amp; Key XI</label>
+                  <input type="text" id="alP13AwayFormation" class="al-input" placeholder="e.g. 4-2-3-1" />
+                </div>
+              </div>
+
+              <div class="al-row">
+                <button type="button" class="al-btn is-active" id="alP13SaveLineupBtn">Update Lineup Summary</button>
+                <span id="alP13LineupStatus" class="al-status-text">
+                  Timeline &amp; lineup board ready.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 14: Live Match Stats & Commentary Switcher -->
+      <section id="part-14-stats-commentary" class="al-panel" aria-label="Live Match Stats & Commentary Switcher">
+        <div class="al-panel-head">
+          <h2>Live Match Stats &amp; Commentary Switcher</h2>
+          <span class="al-badge">Part 14 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alP14HomePoss">Home Possession (%)</label>
+              <input type="number" id="alP14HomePoss" class="al-input" min="0" max="100" value="50" />
+            </div>
+
+            <div class="al-field">
+              <label for="alP14AwayPoss">Away Possession (%)</label>
+              <input type="number" id="alP14AwayPoss" class="al-input" min="0" max="100" value="50" />
+            </div>
+
+            <div class="al-field">
+              <label for="alP14HomeShots">Home Shots (On Target)</label>
+              <input type="text" id="alP14HomeShots" class="al-input" placeholder="e.g. 12 (5)" />
+            </div>
+
+            <div class="al-field">
+              <label for="alP14AwayShots">Away Shots (On Target)</label>
+              <input type="text" id="alP14AwayShots" class="al-input" placeholder="e.g. 9 (3)" />
+            </div>
+          </div>
+
+          <div class="al-row">
+            <button type="button" class="al-btn is-active" id="alP14SyncStatsBtn">Update Match Stats</button>
+            <span id="alP14StatsSummary" class="al-status-text">
+              Possession: 50% vs 50%
+            </span>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group" id="alP14LangGroup">
+              <button type="button" class="al-btn is-active" data-p14-lang="Arabic Commentary">Arabic</button>
+              <button type="button" class="al-btn" data-p14-lang="French Commentary">French</button>
+              <button type="button" class="al-btn" data-p14-lang="English Commentary">English</button>
+              <button type="button" class="al-btn" data-p14-lang="Stadium Ambience">Stadium</button>
+            </div>
+
+            <button type="button" class="al-btn" id="alP14SendTrackBtn">Apply Track Label</button>
+          </div>
+
+          <div id="alP14TrackStatus" class="al-status-text">
+            Selected track: Arabic Commentary
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: FOOTBALL MATCH CENTER
+         ===================================================================== -->
+    <section id="matches" class="al-view" hidden aria-label="Football Match Center">
+      <div class="al-panel">
+        <div class="al-panel-head">
+          <h2>Football Match Center</h2>
+          <span class="al-badge" id="alMatchCountBadge">0 Matches</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alMatchesApiInput">Matches Feed / API Endpoint (JSON)</label>
+              <input
+                type="url"
+                id="alMatchesApiInput"
+                class="al-input"
+                placeholder="https://your-api.example/matches"
+              />
+            </div>
+
+            <div class="al-field">
+              <label for="alMatchSearchInput">Search Matches or Teams</label>
+              <input
+                type="search"
+                id="alMatchSearchInput"
+                class="al-input"
+                placeholder="Search club, competition, or country..."
+              />
+            </div>
+
+            <div class="al-field">
+              <label for="alLeagueFilterSelect">League Filter</label>
+              <select id="alLeagueFilterSelect" class="al-select">
+                <option value="all">All Leagues</option>
+              </select>
+            </div>
+
+            <div class="al-field">
+              <label for="alCountryFilterSelect">Country Filter</label>
+              <select id="alCountryFilterSelect" class="al-select">
+                <option value="all">All Countries</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group" id="alMatchStatusGroup">
+              <button type="button" class="al-btn is-active" data-match-status="all">All</button>
+              <button type="button" class="al-btn" data-match-status="live">Live</button>
+              <button type="button" class="al-btn" data-match-status="upcoming">Upcoming</button>
+              <button type="button" class="al-btn" data-match-status="finished">Finished</button>
+              <button type="button" class="al-btn" data-match-status="favorites">Favorites</button>
+            </div>
+
+            <div class="al-btn-group">
+              <button type="button" class="al-btn is-active" id="alFetchMatchesBtn">Refresh Matches</button>
+              <button type="button" class="al-btn" id="alSaveMatchesApiBtn">Save Endpoint</button>
+            </div>
+          </div>
+
+          <div id="alMatchesStatus" class="al-status-text">
+            Configure a matches JSON API endpoint above or connect your backend feed to load real match data.
+          </div>
+
+          <div class="al-matches-grid" id="alMatchesGrid">
+            <div class="al-empty">
+              No matches loaded yet. Enter your matches API URL and click Refresh Matches.
+            </div>
+          </div>
+
+          <div class="al-panel" id="alMatchDetailsPanel" style="background: var(--bg-card); box-shadow: none;" hidden>
+            <div class="al-panel-head">
+              <h3 id="alMatchDetailsTitle">Match Details &amp; Statistics</h3>
+              <button type="button" class="al-btn" id="alCloseMatchDetailsBtn">Close</button>
+            </div>
+            <div class="al-panel-body" id="alMatchDetailsBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: CHAINES TV (CHANNELS HUB)
+         ===================================================================== -->
+    <section id="channels" class="al-view" hidden aria-label="Chaines TV Hub">
+      <section id="part-16-channels-hub" class="al-panel">
+        <div class="al-panel-head">
+          <h2>Chaines TV — Channels Hub &amp; Builder</h2>
+          <span class="al-badge">Part 16 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-row">
+            <div class="al-btn-group" id="alP16FilterGroup">
+              <button type="button" class="al-btn is-active" data-p16-q="all">All Channels</button>
+              <button type="button" class="al-btn" data-p16-q="4K">4K Ultra</button>
+              <button type="button" class="al-btn" data-p16-q="1080P">1080P HD</button>
+              <button type="button" class="al-btn" data-p16-q="MULTI">Multi / Studio</button>
+              <button type="button" class="al-btn" data-p16-q="LIVE">Live</button>
+            </div>
+
+            <input
+              type="search"
+              id="alP16SearchInput"
+              class="al-input"
+              style="max-width: 280px;"
+              placeholder="Search channel name or quality..."
+              aria-label="Search channels"
+            />
+          </div>
+
+          <div class="al-channels-grid" id="alChannelsGrid"></div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Add Broadcast Channel</h3>
+              <span class="al-badge">Channel Builder</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-params-grid">
+                <div class="al-field">
+                  <label for="alP16ChNameInput">Channel Name</label>
+                  <input type="text" id="alP16ChNameInput" class="al-input" placeholder="e.g. Arena Sport 1" />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP16ChQualitySelect">Quality Badge</label>
+                  <select id="alP16ChQualitySelect" class="al-select">
+                    <option value="1080P">1080P</option>
+                    <option value="4K">4K</option>
+                    <option value="MULTI">MULTI</option>
+                    <option value="LIVE">LIVE</option>
+                  </select>
+                </div>
+
+                <div class="al-field">
+                  <label for="alP16ChUrlInput">Authorized Stream URL (https://...)</label>
+                  <input type="url" id="alP16ChUrlInput" class="al-input" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div class="al-row">
+                <div class="al-btn-group">
+                  <button type="button" class="al-btn is-active" id="alP16AddChBtn">Add Channel</button>
+                  <button type="button" class="al-btn" id="alP16AddTuneBtn">Add &amp; Tune in Studio</button>
+                </div>
+
+                <span id="alP16Status" class="al-status-text">
+                  Channels hub ready.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: REPLAYS ARCHIVE & SERVER SYNC
+         ===================================================================== -->
+    <section id="replays" class="al-view" hidden aria-label="Replays Archive">
+      <section id="part-15-replay-hub" class="al-panel">
+        <div class="al-panel-head">
+          <h2>Replay Hub — Filter &amp; Replay Entry Builder</h2>
+          <span class="al-badge">Part 15 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-row">
+            <div class="al-btn-group" id="alP15FilterGroup">
+              <button type="button" class="al-btn is-active" data-p15-filter="all">All Replays</button>
+              <button type="button" class="al-btn" data-p15-filter="full">Full Match</button>
+              <button type="button" class="al-btn" data-p15-filter="highlights">Highlights</button>
+              <button type="button" class="al-btn" data-p15-filter="goals">Goals &amp; Clips</button>
+            </div>
+
+            <input
+              type="search"
+              id="alP15SearchInput"
+              class="al-input"
+              style="max-width: 280px;"
+              placeholder="Search replay title, competition, or date..."
+              aria-label="Search replays"
+            />
+          </div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Add Replay Record</h3>
+              <span class="al-badge">Archive</span>
+            </div>
+
+            <div class="al-panel-body">
+              <div class="al-params-grid">
+                <div class="al-field">
+                  <label for="alP15TitleInput">Match / Replay Title</label>
+                  <input type="text" id="alP15TitleInput" class="al-input" placeholder="e.g. Team A vs Team B" />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP15CompInput">Competition</label>
+                  <input type="text" id="alP15CompInput" class="al-input" placeholder="e.g. League / Cup" />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP15DateInput">Match Date</label>
+                  <input type="date" id="alP15DateInput" class="al-input" />
+                </div>
+
+                <div class="al-field">
+                  <label for="alP15KindSelect">Category</label>
+                  <select id="alP15KindSelect" class="al-select">
+                    <option value="highlights">Highlights</option>
+                    <option value="full">Full Match</option>
+                    <option value="goals">Goals &amp; Clips</option>
+                  </select>
+                </div>
+
+                <div class="al-field">
+                  <label for="alP15SourceTypeSelect">Record Type (Honest Classification)</label>
+                  <select id="alP15SourceTypeSelect" class="al-select">
+                    <option value="official_link">Official Replay Link</option>
+                    <option value="server_video">Authorized Server Video File</option>
+                    <option value="metadata_only">Replay Metadata Only (No Video)</option>
+                  </select>
+                </div>
+
+                <div class="al-field">
+                  <label for="alP15EmbedInput">Replay / Video URL (https://... or server path)</label>
+                  <input type="url" id="alP15EmbedInput" class="al-input" placeholder="https://..." />
+                </div>
+              </div>
+
+              <div class="al-row">
+                <div class="al-btn-group">
+                  <button type="button" class="al-btn is-active" id="alP15CreateCardBtn">Add to Replay Archive</button>
+                  <button type="button" class="al-btn" id="alP15OpenStudioBtn">Add &amp; Open in Studio</button>
+                </div>
+
+                <span id="alP15Status" class="al-status-text">
+                  Replay hub ready.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div id="alReplaysGrid"></div>
+        </div>
+      </section>
+
+      <!-- Part 19: Server-Synced Replay Archive -->
+      <section id="part-19-server-replays" class="al-panel" aria-label="Server Synced Replay Registry">
+        <div class="al-panel-head">
+          <h2>Server Replay Registry &amp; Sync</h2>
+          <span class="al-badge">Part 19 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alP19EndpointInput">Server Replays API Endpoint (GET / POST)</label>
+              <input type="url" id="alP19EndpointInput" class="al-input" placeholder="https://your-server/api/replays" />
+            </div>
+
+            <div class="al-field">
+              <label for="alP19ApiKeyInput">Optional Bearer Token</label>
+              <input type="password" id="alP19ApiKeyInput" class="al-input" placeholder="Optional auth token" />
+            </div>
+          </div>
+
+          <div class="al-row">
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer;">
+              <input type="checkbox" id="alP19AutoRecordToggle" />
+              <span>Auto-save loaded source metadata &amp; link to Replay Registry</span>
+            </label>
+
+            <div class="al-btn-group">
+              <button type="button" class="al-btn is-active" id="alP19SyncBtn">Sync With Server</button>
+              <button type="button" class="al-btn" id="alP19RecordCurrentBtn">Save Current Source Entry</button>
+            </div>
+          </div>
+
+          <div id="alP19Status" class="al-status-text">
+            Server replay sync ready. Note: saving a stream link/metadata is not a local video recording.
+          </div>
+
+          <div class="al-channels-grid" id="alP19ServerReplayList"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: SETTINGS & SAFETY SHIELD
+         ===================================================================== -->
+    <section id="settings" class="al-view" hidden aria-label="Platform Settings">
+      <div class="al-panel">
+        <div class="al-panel-head">
+          <h2>Platform Settings &amp; Preferences</h2>
+          <span class="al-badge">Youssef • PRO</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alThemeSelect">Appearance Theme</label>
+              <select id="alThemeSelect" class="al-select">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+              </select>
+            </div>
+
+            <div class="al-field">
+              <label for="alLangSelect">Language &amp; Direction</label>
+              <select id="alLangSelect" class="al-select">
+                <option value="en">English (LTR)</option>
+                <option value="fr">Français (LTR)</option>
+                <option value="ar">العربية (RTL)</option>
+              </select>
+            </div>
+
+            <div class="al-field">
+              <label for="alRefreshIntervalSelect">Match Data Auto-Refresh</label>
+              <select id="alRefreshIntervalSelect" class="al-select">
+                <option value="0">Manual Only</option>
+                <option value="30">Every 30 Seconds</option>
+                <option value="60">Every 60 Seconds</option>
+                <option value="120">Every 2 Minutes</option>
+              </select>
+            </div>
+
+            <div class="al-field">
+              <label for="alDefaultPlayerSelect">Default Player Mode</label>
+              <select id="alDefaultPlayerSelect" class="al-select">
+                <option value="auto">Auto (Embed / Video)</option>
+                <option value="iframe">Iframe Embed</option>
+                <option value="video">Direct Video File</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group">
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" id="alNotificationsToggle" checked />
+                <span>Match &amp; Sync Status Alerts</span>
+              </label>
+
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" id="alAutoFullscreenMobileToggle" />
+                <span>Allow Fullscreen Controls on Mobile</span>
+              </label>
+            </div>
+
+            <div class="al-btn-group">
+              <button type="button" class="al-btn is-active" id="alSaveSettingsBtn">Save Settings</button>
+              <button type="button" class="al-btn" id="alClearFavoritesBtn">Clear Favorites</button>
+            </div>
+          </div>
+
+          <div id="alSettingsStatus" class="al-status-text">
+            Settings saved locally in browser storage.
+          </div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Saved Favorite Teams &amp; Matches</h3>
+              <span class="al-badge" id="alFavoritesCountBadge">0 Saved</span>
+            </div>
+            <div class="al-panel-body" id="alFavoritesListBox">
+              <div class="al-empty">No favorite matches saved yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 18: Pinned Favorites & URL Safety Check -->
+      <section id="part-18-favorites-checker" class="al-panel" aria-label="Pinned Favorites & Embed Link Checker">
+        <div class="al-panel-head">
+          <h2>Pinned Slots &amp; URL Protocol Check</h2>
+          <span class="al-badge">Part 18 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alP18SlotLabel">Slot Label</label>
+              <input type="text" id="alP18SlotLabel" class="al-input" placeholder="e.g. Main Feed Slot" />
+            </div>
+
+            <div class="al-field">
+              <label for="alP18SlotUrl">Authorized URL (https://...)</label>
+              <input type="url" id="alP18SlotUrl" class="al-input" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group">
+              <button type="button" class="al-btn is-active" id="alP18SaveSlotBtn">Pin Slot</button>
+              <button type="button" class="al-btn" id="alP18ClearSlotsBtn">Clear Pinned</button>
+            </div>
+            <span id="alP18Status" class="al-status-text">Pinned slots ready.</span>
+          </div>
+
+          <div class="al-channels-grid" id="alP18PinnedGrid"></div>
+
+          <div class="al-form-row">
+            <input
+              type="text"
+              id="alP18CheckInput"
+              class="al-input"
+              placeholder="Paste URL to validate http(s) protocol & load..."
+              aria-label="URL to validate"
+            />
+            <button type="button" class="al-btn is-active" id="alP18CheckBtn">Validate &amp; Load</button>
+          </div>
+
+          <div id="alP18CheckResult" class="al-status-text">
+            Only http:// and https:// URLs pass protocol validation.
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 20: Anti-Pub & Malicious Redirect Shield -->
+      <section id="part-20-anti-pub-shield" class="al-panel" aria-label="Anti Ad and Malicious Site Shield">
+        <div class="al-panel-head">
+          <h2>Iframe Sandbox &amp; Redirect Guard</h2>
+          <span class="al-badge">Part 20 / 27</span>
+        </div>
+
+        <div class="al-panel-body">
+          <div class="al-params-grid">
+            <div class="al-field">
+              <label for="alP20BlockKeywords">Blocked Ad / Redirect Keywords (comma separated)</label>
+              <input
+                type="text"
+                id="alP20BlockKeywords"
+                class="al-input"
+                value="popads, propellerads, adfly, clickadu, malware, phish"
+              />
+            </div>
+
+            <div class="al-field">
+              <label for="alP20AllowedDomains">Trusted Embed Domains Allowlist (optional, comma separated)</label>
+              <input
+                type="text"
+                id="alP20AllowedDomains"
+                class="al-input"
+                placeholder="Leave empty to allow all valid https:// URLs outside blocklist"
+              />
+            </div>
+          </div>
+
+          <div class="al-row">
+            <div class="al-btn-group">
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" id="alP20StrictSandbox" checked />
+                <span>Enforce Sandbox Without Popups</span>
+              </label>
+
+              <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+                <input type="checkbox" id="alP20BlockPopups" checked />
+                <span>Intercept window.open()</span>
+              </label>
+            </div>
+
+            <div class="al-btn-group">
+              <button type="button" class="al-btn is-active" id="alP20ScanNowBtn">Scan &amp; Harden Now</button>
+              <button type="button" class="al-btn" id="alP20ClearLogBtn">Clear Log</button>
+            </div>
+          </div>
+
+          <div id="alP20Status" class="al-status-text">
+            Iframe sandbox and redirect guard active.
+          </div>
+
+          <div class="al-panel" style="background: var(--bg-card); box-shadow: none;">
+            <div class="al-panel-head">
+              <h3>Blocked Link / Popup Log</h3>
+              <span class="al-badge" id="alP20BlockedCount">0 Blocked</span>
+            </div>
+            <div class="al-panel-body" id="alP20LogBox" style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary); max-height: 180px; overflow-y: auto;">
+              No blocked popups or matching keywords yet.
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="al-mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="al-mobile-nav-btn is-active" data-nav="studio">Studio</button>
+    <button type="button" class="al-mobile-nav-btn" data-nav="matches">Matches</button>
+    <button type="button" class="al-mobile-nav-btn" data-nav="channels">Chaines TV</button>
+    <button type="button" class="al-mobile-nav-btn" data-nav="replays">Replays</button>
+  </nav>
+
+  <script id="al-app-script">
+    (function () {
+      "use strict";
+
+      const KEYS = {
+        settings: "arena_live_pro_settings_v1",
+        favorites: "arena_live_pro_favorites_v1",
+        pinned: "arena_live_pro_pinned_v1",
+        replays: "arena_live_pro_replays_v1",
+        replayCfg: "arena_live_pro_replay_cfg_v1",
+        matchesApi: "arena_live_pro_matches_api_v1",
+        lineup: "arena_live_pro_lineup_v1",
+        stats: "arena_live_pro_stats_v1"
+      };
+
+      const I18N = {
+        en: {
+          studio: "Live Studio",
+          matches: "Match Center",
+          channels: "Chaines TV",
+          replays: "Replays",
+          settings: "Settings"
+        },
+        fr: {
+          studio: "Studio Direct",
+          matches: "Centre Matchs",
+          channels: "Chaînes TV",
+          replays: "Replays",
+          settings: "Paramètres"
+        },
+        ar: {
+          studio: "الاستوديو المباشر",
+          matches: "مركز المباريات",
+          channels: "قنوات TV",
+          replays: "الإعادات",
+          settings: "الإعدادات"
+        }
+      };
+
+      // DOM References
+      const views = Array.from(document.querySelectorAll(".al-view"));
+      const navButtons = Array.from(document.querySelectorAll("[data-nav]"));
+
+      const mainPlayer = document.getElementById("alMainPlayer");
+      const directVideoPlayer = document.getElementById("alDirectVideoPlayer");
+      const playerStage = document.getElementById("alPlayerStage");
+      const playerOverlay = document.getElementById("alPlayerOverlay");
+      const overlayText = document.getElementById("alOverlayText");
+      const studioTitle = document.getElementById("alStudioTitle");
+      const streamStateBadge = document.getElementById("alStreamStateBadge");
+      const quickStreamInput = document.getElementById("alQuickStreamInput");
+      const playerModeSelect = document.getElementById("alPlayerModeSelect");
+      const loadStreamBtn = document.getElementById("alLoadStreamBtn");
+      const stopStreamBtn = document.getElementById("alStopStreamBtn");
+      const fullscreenBtn = document.getElementById("alFullscreenBtn");
+      const playerStatus = document.getElementById("alPlayerStatus");
+      const activeSourceLabel = document.getElementById("alActiveSourceLabel");
+
+      // State
+      let currentView = "studio";
+      let matchesData = [];
+      let activeMatchStatus = "all";
+      let refreshTimerId = null;
+      let lastAutoSignature = "";
+
+      function readJson(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {}
+      }
+
+      function isValidHttpUrl(url) {
+        if (!url) return false;
+        return /^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(String(url).trim());
+      }
+
+      function isDirectVideoUrl(url) {
+        return /\.(mp4|webm|ogg|m3u8)(\?|#|$)/i.test(String(url || "").trim());
+      }
+
+      // Shield & Security Helpers (Part 20)
+      const kwInput = document.getElementById("alP20BlockKeywords");
+      const allowInput = document.getElementById("alP20AllowedDomains");
+      const strictSandboxEl = document.getElementById("alP20StrictSandbox");
+      const blockPopupsEl = document.getElementById("alP20BlockPopups");
+      const scanNowBtn = document.getElementById("alP20ScanNowBtn");
+      const clearLogBtn = document.getElementById("alP20ClearLogBtn");
+      const shieldStatusEl = document.getElementById("alP20Status");
+      const blockedCountEl = document.getElementById("alP20BlockedCount");
+      const logBox = document.getElementById("alP20LogBox");
+
+      let blockedCount = 0;
+      const shieldLogs = [];
+
+      function getBlockedKeywords() {
+        const raw = kwInput ? kwInput.value : "";
+        return raw
+          .split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean);
+      }
+
+      function getAllowedDomains() {
+        const raw = allowInput ? allowInput.value : "";
+        return raw
+          .split(",")
+          .map((s) =>
+            s
+              .trim()
+              .toLowerCase()
+              .replace(/^https?:\/\//, "")
+              .replace(/\/.*$/, "")
+          )
+          .filter(Boolean);
+      }
+
+      function recordShieldBlock(reason, url) {
+        blockedCount += 1;
+        if (blockedCountEl) {
+          blockedCountEl.textContent = blockedCount + " Blocked";
+        }
+        const line = "[" + new Date().toLocaleTimeString() + "] BLOCKED (" + reason + "): " + (url || "(empty)");
+        shieldLogs.unshift(line);
+        if (shieldLogs.length > 50) shieldLogs.pop();
+
+        if (logBox) {
+          logBox.innerHTML = "";
+          shieldLogs.forEach((entry) => {
+            const row = document.createElement("div");
+            row.textContent = entry;
+            row.style.padding = "4px 0";
+            row.style.borderBottom = "1px solid var(--border-color)";
+            logBox.appendChild(row);
+          });
+        }
+
+        if (shieldStatusEl) {
+          shieldStatusEl.className = "al-status-text al-status-error";
+          shieldStatusEl.textContent = "Blocked suspicious target (" + reason + ")";
+        }
+      }
+
+      function evaluateUrlSafety(rawUrl) {
+        const trimmed = String(rawUrl || "").trim();
+        if (!trimmed || trimmed === "about:blank") {
+          return { safe: true, reason: "blank" };
+        }
+        const lower = trimmed.toLowerCase();
+        if (
+          lower.startsWith("javascript:") ||
+          lower.startsWith("data:") ||
+          lower.startsWith("vbscript:") ||
+          lower.startsWith("file:")
+        ) {
+          return { safe: false, reason: "unsafe scheme" };
+        }
+        if (!/^https?:\/\//i.test(trimmed)) {
+          return { safe: false, reason: "non-http(s) url" };
+        }
+        const keywords = getBlockedKeywords();
+        for (let i = 0; i < keywords.length; i += 1) {
+          if (lower.includes(keywords[i])) {
+            return { safe: false, reason: "blocked keyword: " + keywords[i] };
+          }
+        }
+        const domains = getAllowedDomains();
+        if (domains.length > 0) {
+          try {
+            const host = new URL(trimmed).hostname.toLowerCase();
+            const ok = domains.some((d) => host === d || host.endsWith("." + d));
+            if (!ok) {
+              return { safe: false, reason: "not in allowlist: " + host };
+            }
+          } catch (_) {
+            return { safe: false, reason: "invalid url" };
+          }
+        }
+        return { safe: true, reason: "ok" };
+      }
+
+      function hardenAllIframes() {
+        const strict = strictSandboxEl ? Boolean(strictSandboxEl.checked) : true;
+        document.querySelectorAll("iframe").forEach((frame) => {
+          const src = (frame.getAttribute("src") || "").trim();
+          const verdict = evaluateUrlSafety(src);
+          if (!verdict.safe) {
+            recordShieldBlock(verdict.reason, src);
+            frame.setAttribute("src", "about:blank");
+          }
+          frame.setAttribute("referrerpolicy", "no-referrer");
+          if (strict) {
+            const desired = "allow-scripts allow-same-origin allow-forms allow-presentation";
+            const current = (frame.getAttribute("sandbox") || "").toLowerCase();
+            if (!current || current.includes("allow-popups") || current.includes("allow-top-navigation")) {
+              frame.setAttribute("sandbox", desired);
+            }
+          }
+        });
+      }
+
+      const originalWindowOpen = window.open;
+      window.open = function (url, target, features) {
+        const blockAllPopups = blockPopupsEl ? Boolean(blockPopupsEl.checked) : true;
+        const urlStr = url ? String(url) : "";
+        const verdict = evaluateUrlSafety(urlStr);
+        if (blockAllPopups || !verdict.safe) {
+          recordShieldBlock("window.open intercepted", urlStr || "blank");
+          return null;
+        }
+        return originalWindowOpen.call(window, url, target, features);
+      };
+
+      document.addEventListener(
+        "click",
+        function (ev) {
+          const link = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (!link) return;
+          const href = (link.getAttribute("href") || "").trim();
+          if (!href || href.startsWith("#")) return;
+          const verdict = evaluateUrlSafety(href);
+          if (!verdict.safe) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            recordShieldBlock(verdict.reason, href);
+          }
+        },
+        true
+      );
+
+      // Navigation & View Switching
+      function switchView(viewName, shouldScroll) {
+        const valid = views.some((v) => v.id === viewName) ? viewName : "studio";
+        currentView = valid;
+
+        views.forEach((sec) => {
+          sec.hidden = sec.id !== valid;
+        });
+
+        navButtons.forEach((btn) => {
+          const target = btn.getAttribute("data-nav");
+          btn.classList.toggle("is-active", target === valid);
+        });
+
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", function (ev) {
+          const href = btn.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            ev.preventDefault();
+          }
+          const targetView = btn.getAttribute("data-nav") || "studio";
+          switchView(targetView, true);
+        });
+      });
+
+      // Player Controls
+      function setPlayerOverlay(visible, message) {
+        if (!playerOverlay) return;
+        playerOverlay.hidden = !visible;
+        if (overlayText && message) {
+          overlayText.textContent = message;
+        }
+      }
+
+      function loadSourceIntoPlayer(rawUrl, titleText, modeOverride) {
+        const cleanUrl = String(rawUrl || "").trim();
+        const label = String(titleText || "Arena Live Feed").trim();
+        const mode = modeOverride || (playerModeSelect ? playerModeSelect.value : "auto");
+
+        if (!cleanUrl || cleanUrl === "about:blank") {
+          clearPlayerSource();
+          return;
+        }
+
+        const verdict = evaluateUrlSafety(cleanUrl);
+        if (!verdict.safe) {
+          recordShieldBlock(verdict.reason, cleanUrl);
+          setPlayerOverlay(true, "Source blocked by safety check: " + verdict.reason);
+          if (playerStatus) {
+            playerStatus.className = "al-status-text al-status-error";
+            playerStatus.textContent = "Blocked: " + verdict.reason;
+          }
+          return;
+        }
+
+        const useDirectVideo = mode === "video" || (mode === "auto" && isDirectVideoUrl(cleanUrl));
+
+        if (studioTitle) {
+          studioTitle.textContent = "Arena Live — " + label;
+        }
+        if (activeSourceLabel) {
+          activeSourceLabel.textContent = label + " (" + cleanUrl + ")";
+        }
+        if (streamStateBadge) {
+          streamStateBadge.textContent = "ACTIVE";
+        }
+        setPlayerOverlay(false);
+
+        if (useDirectVideo && directVideoPlayer && mainPlayer) {
+          mainPlayer.style.display = "none";
+          mainPlayer.setAttribute("src", "about:blank");
+          directVideoPlayer.style.display = "block";
+          directVideoPlayer.src = cleanUrl;
+          directVideoPlayer.load();
+        } else if (mainPlayer && directVideoPlayer) {
+          directVideoPlayer.pause();
+          directVideoPlayer.removeAttribute("src");
+          directVideoPlayer.style.display = "none";
+          mainPlayer.style.display = "block";
+          mainPlayer.setAttribute("src", cleanUrl);
+        }
+
+        if (playerStatus) {
+          playerStatus.className = "al-status-text";
+          playerStatus.textContent = "Loaded: " + label;
+        }
+
+        switchView("studio", true);
+
+        const autoToggle = document.getElementById("alP19AutoRecordToggle");
+        const sig = label + "|" + cleanUrl;
+        if (autoToggle && autoToggle.checked && sig !== lastAutoSignature) {
+          lastAutoSignature = sig;
+          addReplayRecord({
+            title: label,
+            competition: "Auto-Logged Feed",
+            date: new Date().toISOString().slice(0, 10),
+            category: "full",
+            sourceType: useDirectVideo ? "server_video" : "official_link",
+            url: cleanUrl
+          });
+        }
+      }
+
+      function clearPlayerSource() {
+        if (mainPlayer) {
+          mainPlayer.setAttribute("src", "about:blank");
+          mainPlayer.style.display = "block";
+        }
+        if (directVideoPlayer) {
+          directVideoPlayer.pause();
+          directVideoPlayer.removeAttribute("src");
+          directVideoPlayer.style.display = "none";
+        }
+        if (studioTitle) {
+          studioTitle.textContent = "Arena Live — Broadcast Studio";
+        }
+        if (activeSourceLabel) {
+          activeSourceLabel.textContent = "None selected";
+        }
+        if (streamStateBadge) {
+          streamStateBadge.textContent = "STANDBY";
+        }
+        setPlayerOverlay(
+          true,
+          "Player is on standby. Select a channel, match, or paste a verified URL below."
+        );
+        if (playerStatus) {
+          playerStatus.className = "al-status-text";
+          playerStatus.textContent = "Player cleared";
+        }
+      }
+
+      if (loadStreamBtn && quickStreamInput) {
+        loadStreamBtn.addEventListener("click", function () {
+          loadSourceIntoPlayer(quickStreamInput.value, "Custom Broadcast Feed");
+        });
+      }
+
+      if (stopStreamBtn) {
+        stopStreamBtn.addEventListener("click", clearPlayerSource);
+      }
+
+      if (fullscreenBtn && playerStage) {
+        fullscreenBtn.addEventListener("click", async function () {
+          try {
+            if (!document.fullscreenElement) {
+              await playerStage.requestFullscreen();
+            } else {
+              await document.exitFullscreen();
+            }
+          } catch (_) {
+            if (playerStatus) {
+              playerStatus.textContent = "Fullscreen request was not permitted by browser.";
+            }
+          }
+        });
+      }
+
+      const focusSourceBtn = document.getElementById("alFocusSourceBtn");
+      if (focusSourceBtn && quickStreamInput) {
+        focusSourceBtn.addEventListener("click", function () {
+          quickStreamInput.focus();
+        });
+      }
+
+      const goChannelsFromOverlay = document.getElementById("alGoChannelsFromOverlay");
+      if (goChannelsFromOverlay) {
+        goChannelsFromOverlay.addEventListener("click", function () {
+          switchView("channels", true);
+        });
+      }
+
+      // Favorites Management
+      const favoritesListBox = document.getElementById("alFavoritesListBox");
+      const favoritesCountBadge = document.getElementById("alFavoritesCountBadge");
+      const clearFavoritesBtn = document.getElementById("alClearFavoritesBtn");
+
+      function getFavorites() {
+        const list = readJson(KEYS.favorites, []);
+        return Array.isArray(list) ? list : [];
+      }
+
+      function isFavoriteMatch(matchId) {
+        return getFavorites().some((item) => String(item.id) === String(matchId));
+      }
+
+      function toggleFavoriteMatch(matchObj) {
+        const current = getFavorites();
+        const exists = current.some((item) => String(item.id) === String(matchObj.id));
+        const next = exists
+          ? current.filter((item) => String(item.id) !== String(matchObj.id))
+          : [matchObj, ...current];
+        writeJson(KEYS.favorites, next);
+        renderFavoritesPanel();
+        renderMatchesList();
+      }
+
+      function renderFavoritesPanel() {
+        const favs = getFavorites();
+        if (favoritesCountBadge) {
+          favoritesCountBadge.textContent = favs.length + " Saved";
+        }
+        if (!favoritesListBox) return;
+        favoritesListBox.innerHTML = "";
+
+        if (!favs.length) {
+          const empty = document.createElement("div");
+          empty.className = "al-empty";
+          empty.textContent = "No favorite matches saved yet.";
+          favoritesListBox.appendChild(empty);
+          return;
+        }
+
+        favs.forEach((fav) => {
+          const row = document.createElement("div");
+          row.className = "al-ch-card";
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "al-ch-name";
+          title.textContent = fav.label || "Saved Match";
+          const meta = document.createElement("div");
+          meta.className = "al-ch-meta";
+          meta.textContent = fav.league || "Match Center";
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "al-btn-group";
+          if (isValidHttpUrl(fav.streamUrl)) {
+            const watchBtn = document.createElement("button");
+            watchBtn.type = "button";
+            watchBtn.className = "al-btn is-active";
+            watchBtn.textContent = "Play";
+            watchBtn.addEventListener("click", function () {
+              loadSourceIntoPlayer(fav.streamUrl, fav.label);
+            });
+            actions.appendChild(watchBtn);
+          }
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "al-btn";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", function () {
+            toggleFavoriteMatch(fav);
+          });
+          actions.appendChild(removeBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          favoritesListBox.appendChild(row);
+        });
+      }
+
+      if (clearFavoritesBtn) {
+        clearFavoritesBtn.addEventListener("click", function () {
+          writeJson(KEYS.favorites, []);
+          renderFavoritesPanel();
+          renderMatchesList();
+        });
+      }
+
+      // Football Match Center
+      const matchesApiInput = document.getElementById("alMatchesApiInput");
+      const saveMatchesApiBtn = document.getElementById("alSaveMatchesApiBtn");
+      const fetchMatchesBtn = document.getElementById("alFetchMatchesBtn");
+      const matchSearchInput = document.getElementById("alMatchSearchInput");
+      const leagueFilterSelect = document.getElementById("alLeagueFilterSelect");
+      const countryFilterSelect = document.getElementById("alCountryFilterSelect");
+      const matchStatusButtons = Array.from(document.querySelectorAll("#alMatchStatusGroup .al-btn"));
+      const matchesGrid = document.getElementById("alMatchesGrid");
+      const matchesStatus = document.getElementById("alMatchesStatus");
+      const matchCountBadge = document.getElementById("alMatchCountBadge");
+      const matchDetailsPanel = document.getElementById("alMatchDetailsPanel");
+      const matchDetailsTitle = document.getElementById("alMatchDetailsTitle");
+      const matchDetailsBody = document.getElementById("alMatchDetailsBody");
+      const closeMatchDetailsBtn = document.getElementById("alCloseMatchDetailsBtn");
+
+      if (matchesApiInput) {
+        matchesApiInput.value = readJson(KEYS.matchesApi, "");
+      }
+
+      if (saveMatchesApiBtn && matchesApiInput) {
+        saveMatchesApiBtn.addEventListener("click", function () {
+          writeJson(KEYS.matchesApi, matchesApiInput.value.trim());
+          if (matchesStatus) {
+            matchesStatus.className = "al-status-text";
+            matchesStatus.textContent = "Saved matches API endpoint.";
+          }
+        });
+      }
+
+      function normalizeMatchRecord(raw, idx) {
+        const home = raw.homeTeam || raw.home || raw.team1 || "Home";
+        const away = raw.awayTeam || raw.away || raw.team2 || "Away";
+        const homeName = typeof home === "object" ? home.name || "Home" : String(home);
+        const awayName = typeof away === "object" ? away.name || "Away" : String(away);
+        const homeLogo = typeof home === "object" ? home.logo || "" : raw.homeLogo || "";
+        const awayLogo = typeof away === "object" ? away.logo || "" : raw.awayLogo || "";
+
+        const statusRaw = String(raw.status || raw.state || "upcoming").toLowerCase();
+        let status = "upcoming";
+        if (statusRaw.includes("live") || statusRaw.includes("1h") || statusRaw.includes("2h") || statusRaw === "in_play") {
+          status = "live";
+        } else if (statusRaw.includes("finish") || statusRaw.includes("ft") || statusRaw.includes("ended")) {
+          status = "finished";
+        }
+
+        const scoreText =
+          raw.score ||
+          (raw.goals && typeof raw.goals.home !== "undefined" && typeof raw.goals.away !== "undefined"
+            ? raw.goals.home + " - " + raw.goals.away
+            : typeof raw.homeScore !== "undefined" && typeof raw.awayScore !== "undefined"
+            ? raw.homeScore + " - " + raw.awayScore
+            : "vs");
+
+        return {
+          id: raw.id || idx + "-" + homeName + "-" + awayName,
+          homeName: homeName,
+          awayName: awayName,
+          homeLogo: homeLogo,
+          awayLogo: awayLogo,
+          league: raw.league || raw.competition || "Competition",
+          leagueLogo: raw.leagueLogo || "",
+          country: raw.country || "",
+          timeText: raw.time || raw.kickoff || raw.startTime || "",
+          status: status,
+          scoreText: String(scoreText),
+          streamUrl: raw.streamUrl || raw.embedUrl || raw.url || "",
+          stats: raw.stats || null
+        };
+      }
+
+      function populateMatchFilters(items) {
+        if (leagueFilterSelect) {
+          const prevLeague = leagueFilterSelect.value;
+          const leagues = Array.from(new Set(items.map((m) => m.league).filter(Boolean))).sort();
+          leagueFilterSelect.innerHTML = '<option value="all">All Leagues</option>';
+          leagues.forEach((lg) => {
+            const opt = document.createElement("option");
+            opt.value = lg;
+            opt.textContent = lg;
+            leagueFilterSelect.appendChild(opt);
+          });
+          if (leagues.includes(prevLeague)) leagueFilterSelect.value = prevLeague;
+        }
+
+        if (countryFilterSelect) {
+          const prevCountry = countryFilterSelect.value;
+          const countries = Array.from(new Set(items.map((m) => m.country).filter(Boolean))).sort();
+          countryFilterSelect.innerHTML = '<option value="all">All Countries</option>';
+          countries.forEach((ct) => {
+            const opt = document.createElement("option");
+            opt.value = ct;
+            opt.textContent = ct;
+            countryFilterSelect.appendChild(opt);
+          });
+          if (countries.includes(prevCountry)) countryFilterSelect.value = prevCountry;
+        }
+      }
+
+      function openMatchDetails(match) {
+        if (!matchDetailsPanel || !matchDetailsTitle || !matchDetailsBody) return;
+        matchDetailsTitle.textContent = match.homeName + " vs " + match.awayName + " (" + match.league + ")";
+        matchDetailsBody.innerHTML = "";
+
+        const metaLine = document.createElement("div");
+        metaLine.className = "al-status-text";
+        metaLine.textContent =
+          "Status: " +
+          match.status.toUpperCase() +
+          " | Score: " +
+          match.scoreText +
+          (match.country ? " | Country: " + match.country : "") +
+          (match.timeText ? " | Time: " + match.timeText : "");
+        matchDetailsBody.appendChild(metaLine);
+
+        if (match.stats && typeof match.stats === "object") {
+          const statsBox = document.createElement("div");
+          statsBox.className = "al-params-grid";
+          Object.keys(match.stats).forEach((k) => {
+            const card = document.createElement("div");
+            card.className = "al-ch-card";
+            card.textContent = k + ": " + String(match.stats[k]);
+            statsBox.appendChild(card);
+          });
+          matchDetailsBody.appendChild(statsBox);
+        } else {
+          const noStats = document.createElement("div");
+          noStats.className = "al-ch-meta";
+          noStats.textContent = "No additional match statistics provided by feed.";
+          matchDetailsBody.appendChild(noStats);
+        }
+
+        matchDetailsPanel.hidden = false;
+        matchDetailsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      if (closeMatchDetailsBtn && matchDetailsPanel) {
+        closeMatchDetailsBtn.addEventListener("click", function () {
+          matchDetailsPanel.hidden = true;
+        });
+      }
+
+      function renderMatchesList() {
+        if (!matchesGrid) return;
+        const q = ((matchSearchInput && matchSearchInput.value) || "").trim().toLowerCase();
+        const leagueVal = leagueFilterSelect ? leagueFilterSelect.value : "all";
+        const countryVal = countryFilterSelect ? countryFilterSelect.value : "all";
+
+        const filtered = matchesData.filter((m) => {
+          if (activeMatchStatus === "favorites" && !isFavoriteMatch(m.id)) return false;
+          if (
+            activeMatchStatus !== "all" &&
+            activeMatchStatus !== "favorites" &&
+            m.status !== activeMatchStatus
+          ) {
+            return false;
+          }
+          if (leagueVal !== "all" && m.league !== leagueVal) return false;
+          if (countryVal !== "all" && m.country !== countryVal) return false;
+          if (q) {
+            const hay = (m.homeName + " " + m.awayName + " " + m.league + " " + m.country).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (matchCountBadge) {
+          matchCountBadge.textContent = filtered.length + " Matches";
+        }
+
+        matchesGrid.innerHTML = "";
+        if (!filtered.length) {
+          const empty = document.createElement("div");
+          empty.className = "al-empty";
+          empty.textContent = matchesData.length
+            ? "No matches match your current filters."
+            : "No matches loaded yet. Configure your matches JSON endpoint and click Refresh Matches.";
+          matchesGrid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((m) => {
+          const card = document.createElement("article");
+          card.className = "al-match-card";
+
+          const top = document.createElement("div");
+          top.className = "al-match-top";
+
+          const compSpan = document.createElement("span");
+          compSpan.className = "al-ch-meta";
+          compSpan.textContent = m.league + (m.timeText ? " • " + m.timeText : "");
+
+          const statusBadge = document.createElement("span");
+          statusBadge.className = m.status === "live" ? "al-badge al-badge-live" : "al-badge";
+          statusBadge.textContent = m.status.toUpperCase();
+
+          top.appendChild(compSpan);
+          top.appendChild(statusBadge);
+
+          const teams = document.createElement("div");
+          teams.className = "al-teams-line";
+
+          const homeBox = document.createElement("div");
+          homeBox.className = "al-team-box";
+          if (isValidHttpUrl(m.homeLogo)) {
+            const img = document.createElement("img");
+            img.src = m.homeLogo;
+            img.alt = m.homeName;
+            img.className = "al-team-logo";
+            img.loading = "lazy";
+            homeBox.appendChild(img);
+          }
+          const hName = document.createElement("span");
+          hName.textContent = m.homeName;
+          homeBox.appendChild(hName);
+
+          const scorePill = document.createElement("span");
+          scorePill.className = "al-score-pill";
+          scorePill.textContent = m.scoreText;
+
+          const awayBox = document.createElement("div");
+          awayBox.className = "al-team-box";
+          const aName = document.createElement("span");
+          aName.textContent = m.awayName;
+          awayBox.appendChild(aName);
+          if (isValidHttpUrl(m.awayLogo)) {
+            const img2 = document.createElement("img");
+            img2.src = m.awayLogo;
+            img2.alt = m.awayName;
+            img2.className = "al-team-logo";
+            img2.loading = "lazy";
+            awayBox.appendChild(img2);
+          }
+
+          teams.appendChild(homeBox);
+          teams.appendChild(scorePill);
+          teams.appendChild(awayBox);
+
+          const actions = document.createElement("div");
+          actions.className = "al-btn-group";
+
+          const detailsBtn = document.createElement("button");
+          detailsBtn.type = "button";
+          detailsBtn.className = "al-btn";
+          detailsBtn.textContent = "Details";
+          detailsBtn.addEventListener("click", function () {
+            openMatchDetails(m);
+          });
+          actions.appendChild(detailsBtn);
+
+          const favBtn = document.createElement("button");
+          favBtn.type = "button";
+          favBtn.className = isFavoriteMatch(m.id) ? "al-btn al-btn-gold" : "al-btn";
+          favBtn.textContent = isFavoriteMatch(m.id) ? "Favorited" : "Favorite";
+          favBtn.addEventListener("click", function () {
+            toggleFavoriteMatch({
+              id: m.id,
+              label: m.homeName + " vs " + m.awayName,
+              league: m.league,
+              streamUrl: m.streamUrl
+            });
+          });
+          actions.appendChild(favBtn);
+
+          if (isValidHttpUrl(m.streamUrl)) {
+            const watchBtn = document.createElement("button");
+            watchBtn.type = "button";
+            watchBtn.className = "al-btn is-active";
+            watchBtn.textContent = "Watch";
+            watchBtn.addEventListener("click", function () {
+              loadSourceIntoPlayer(m.streamUrl, m.homeName + " vs " + m.awayName);
+            });
+            actions.appendChild(watchBtn);
+          }
+
+          card.appendChild(top);
+          card.appendChild(teams);
+          card.appendChild(actions);
+          matchesGrid.appendChild(card);
+        });
+      }
+
+      async function fetchMatchesFromEndpoint() {
+        const url = matchesApiInput ? matchesApiInput.value.trim() : "";
+        writeJson(KEYS.matchesApi, url);
+        if (!isValidHttpUrl(url)) {
+          if (matchesStatus) {
+            matchesStatus.className = "al-status-text";
+            matchesStatus.textContent = "Enter a valid https:// matches JSON endpoint to fetch live data.";
+          }
+          renderMatchesList();
+          return;
+        }
+
+        if (matchesStatus) {
+          matchesStatus.className = "al-status-text";
+          matchesStatus.textContent = "Loading matches...";
+        }
+
+        try {
+          const res = await window.fetch(url);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const payload = await res.json();
+          const rawList = Array.isArray(payload)
+            ? payload
+            : Array.isArray(payload.matches)
+            ? payload.matches
+            : Array.isArray(payload.data)
+            ? payload.data
+            : [];
+          matchesData = rawList.map(normalizeMatchRecord);
+          populateMatchFilters(matchesData);
+          renderMatchesList();
+          if (matchesStatus) {
+            matchesStatus.className = "al-status-text";
+            matchesStatus.textContent = "Loaded " + matchesData.length + " matches at " + new Date().toLocaleTimeString();
+          }
+        } catch (err) {
+          if (matchesStatus) {
+            matchesStatus.className = "al-status-text al-status-error";
+            matchesStatus.textContent = "Failed to load matches: " + err.message;
+          }
+        }
+      }
+
+      if (fetchMatchesBtn) {
+        fetchMatchesBtn.addEventListener("click", fetchMatchesFromEndpoint);
+      }
+      if (matchSearchInput) {
+        matchSearchInput.addEventListener("input", renderMatchesList);
+      }
+      if (leagueFilterSelect) {
+        leagueFilterSelect.addEventListener("change", renderMatchesList);
+      }
+      if (countryFilterSelect) {
+        countryFilterSelect.addEventListener("change", renderMatchesList);
+      }
+      matchStatusButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          activeMatchStatus = btn.getAttribute("data-match-status") || "all";
+          matchStatusButtons.forEach((b) => {
+            b.classList.toggle("is-active", (b.getAttribute("data-match-status") || "all") === activeMatchStatus);
+          });
+          renderMatchesList();
+        });
+      });
+
+      // Part 16: Chaines TV Hub
+      const p16FilterBtns = Array.from(document.querySelectorAll("#alP16FilterGroup .al-btn"));
+      const p16SearchInput = document.getElementById("alP16SearchInput");
+      const p16NameInput = document.getElementById("alP16ChNameInput");
+      const p16QualitySelect = document.getElementById("alP16ChQualitySelect");
+      const p16UrlInput = document.getElementById("alP16ChUrlInput");
+      const p16AddBtn = document.getElementById("alP16AddChBtn");
+      const p16AddTuneBtn = document.getElementById("alP16AddTuneBtn");
+      const p16Status = document.getElementById("alP16Status");
+      const channelsGrid = document.getElementById("alChannelsGrid");
+      let activeChannelTier = "all";
+
+      function filterChannels() {
+        if (!channelsGrid) return;
+        const q = ((p16SearchInput && p16SearchInput.value) || "").trim().toLowerCase();
+        const cards = Array.from(channelsGrid.querySelectorAll(".al-ch-card"));
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const badge = card.querySelector(".al-ch-q");
+          const tier = ((badge && badge.textContent) || "").trim().toUpperCase();
+          const text = (card.textContent || "").toLowerCase();
+          const tierOk = activeChannelTier === "all" || tier === activeChannelTier.toUpperCase();
+          const searchOk = !q || text.includes(q);
+          const show = tierOk && searchOk;
+          card.style.display = show ? "" : "none";
+          if (show) visible += 1;
+        });
+
+        if (p16Status) {
+          p16Status.textContent = "Showing " + visible + " channel(s)";
+        }
+      }
+
+      function addChannelCard(name, quality, url) {
+        if (!channelsGrid) return;
+        const safeUrl = isValidHttpUrl(url) ? url.trim() : "about:blank";
+        const card = document.createElement("div");
+        card.className = "al-ch-card";
+
+        const info = document.createElement("div");
+        const top = document.createElement("div");
+        top.className = "al-ch-top";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "al-ch-name";
+        titleSpan.textContent = name;
+
+        const qSpan = document.createElement("span");
+        qSpan.className = "al-ch-q";
+        qSpan.textContent = quality;
+
+        top.appendChild(titleSpan);
+        top.appendChild(qSpan);
+
+        const meta = document.createElement("div");
+        meta.className = "al-ch-meta";
+        meta.textContent = safeUrl !== "about:blank" ? safeUrl : "Configure authorized stream URL";
+
+        info.appendChild(top);
+        info.appendChild(meta);
+
+        const tuneBtn = document.createElement("button");
+        tuneBtn.type = "button";
+        tuneBtn.className = "al-btn";
+        tuneBtn.textContent = "Tune";
+        tuneBtn.addEventListener("click", function () {
+          if (safeUrl === "about:blank") {
+            if (p16Status) {
+              p16Status.className = "al-status-text al-status-error";
+              p16Status.textContent = "No stream URL set for " + name;
+            }
+            return;
+          }
+          loadSourceIntoPlayer(safeUrl, name);
+        });
+
+        card.appendChild(info);
+        card.appendChild(tuneBtn);
+        channelsGrid.appendChild(card);
+        filterChannels();
+      }
+
+      function handleCreateChannel(tuneAfter) {
+        const name = ((p16NameInput && p16NameInput.value) || "").trim();
+        const quality = (p16QualitySelect && p16QualitySelect.value) || "1080P";
+        const rawUrl = ((p16UrlInput && p16UrlInput.value) || "").trim();
+
+        if (!name) {
+          if (p16Status) {
+            p16Status.className = "al-status-text al-status-error";
+            p16Status.textContent = "Please enter a channel name.";
+          }
+          return;
+        }
+
+        const safeUrl = isValidHttpUrl(rawUrl) ? rawUrl : "about:blank";
+        addChannelCard(name, quality, safeUrl);
+
+        if (tuneAfter && safeUrl !== "about:blank") {
+          loadSourceIntoPlayer(safeUrl, name);
+        }
+
+        if (p16NameInput) p16NameInput.value = "";
+        if (p16UrlInput) p16UrlInput.value = "";
+        if (p16Status) {
+          p16Status.className = "al-status-text";
+          p16Status.textContent = "Added channel: " + name;
+        }
+      }
+
+      p16FilterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          activeChannelTier = btn.getAttribute("data-p16-q") || "all";
+          p16FilterBtns.forEach((b) => {
+            b.classList.toggle("is-active", (b.getAttribute("data-p16-q") || "all") === activeChannelTier);
+          });
+          filterChannels();
+        });
+      });
+
+      if (p16SearchInput) p16SearchInput.addEventListener("input", filterChannels);
+      if (p16AddBtn) p16AddBtn.addEventListener("click", function () { handleCreateChannel(false); });
+      if (p16AddTuneBtn) p16AddTuneBtn.addEventListener("click", function () { handleCreateChannel(true); });
+
+      // Part 15 & Part 19: Replay Archive & Server Sync
+      const replaysGrid = document.getElementById("alReplaysGrid");
+      const serverReplayList = document.getElementById("alP19ServerReplayList");
+      const p15FilterBtns = Array.from(document.querySelectorAll("#alP15FilterGroup .al-btn"));
+      const p15SearchInput = document.getElementById("alP15SearchInput");
+      const p15TitleInput = document.getElementById("alP15TitleInput");
+      const p15CompInput = document.getElementById("alP15CompInput");
+      const p15DateInput = document.getElementById("alP15DateInput");
+      const p15KindSelect = document.getElementById("alP15KindSelect");
+      const p15SourceTypeSelect = document.getElementById("alP15SourceTypeSelect");
+      const p15EmbedInput = document.getElementById("alP15EmbedInput");
+      const p15CreateCardBtn = document.getElementById("alP15CreateCardBtn");
+      const p15OpenStudioBtn = document.getElementById("alP15OpenStudioBtn");
+      const p15Status = document.getElementById("alP15Status");
+
+      const p19EndpointInput = document.getElementById("alP19EndpointInput");
+      const p19ApiKeyInput = document.getElementById("alP19ApiKeyInput");
+      const p19AutoRecordToggle = document.getElementById("alP19AutoRecordToggle");
+      const p19SyncBtn = document.getElementById("alP19SyncBtn");
+      const p19RecordCurrentBtn = document.getElementById("alP19RecordCurrentBtn");
+      const p19Status = document.getElementById("alP19Status");
+
+      let replaysStore = readJson(KEYS.replays, []);
+      if (!Array.isArray(replaysStore)) replaysStore = [];
+      let activeReplayCategory = "all";
+
+      const savedReplayCfg = readJson(KEYS.replayCfg, {});
+      if (p19EndpointInput && savedReplayCfg.endpoint) p19EndpointInput.value = savedReplayCfg.endpoint;
+      if (p19ApiKeyInput && savedReplayCfg.apiKey) p19ApiKeyInput.value = savedReplayCfg.apiKey;
+      if (p19AutoRecordToggle && typeof savedReplayCfg.autoRecord === "boolean") {
+        p19AutoRecordToggle.checked = savedReplayCfg.autoRecord;
+      }
+
+      function saveReplayCfg() {
+        writeJson(KEYS.replayCfg, {
+          endpoint: p19EndpointInput ? p19EndpointInput.value.trim() : "",
+          apiKey: p19ApiKeyInput ? p19ApiKeyInput.value.trim() : "",
+          autoRecord: p19AutoRecordToggle ? Boolean(p19AutoRecordToggle.checked) : false
+        });
+      }
+
+      function sourceTypeLabel(sourceType) {
+        if (sourceType === "server_video") return "Authorized Server Video";
+        if (sourceType === "metadata_only") return "Metadata Only";
+        return "Official Replay Link";
+      }
+
+      function renderReplayViews() {
+        const q = ((p15SearchInput && p15SearchInput.value) || "").trim().toLowerCase();
+        const filtered = replaysStore.filter((item) => {
+          const cat = (item.category || "highlights").toLowerCase();
+          if (activeReplayCategory !== "all" && cat !== activeReplayCategory) return false;
+          if (q) {
+            const hay = ((item.title || "") + " " + (item.competition || "") + " " + (item.date || "")).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (replaysGrid) {
+          replaysGrid.innerHTML = "";
+          if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.className = "al-empty";
+            empty.textContent = "No replay entries in archive yet.";
+            replaysGrid.appendChild(empty);
+          } else {
+            filtered.forEach((item) => {
+              const article = document.createElement("article");
+              article.className = "al-replay-item";
+
+              const frameWrap = document.createElement("div");
+              frameWrap.className = "al-replay-frame";
+
+              if (item.sourceType === "server_video" && isValidHttpUrl(item.url)) {
+                const vid = document.createElement("video");
+                vid.controls = true;
+                vid.preload = "metadata";
+                vid.src = item.url;
+                frameWrap.appendChild(vid);
+              } else if (item.sourceType === "official_link" && isValidHttpUrl(item.url)) {
+                const iframe = document.createElement("iframe");
+                iframe.src = item.url;
+                iframe.title = item.title || "Match Replay";
+                iframe.loading = "lazy";
+                iframe.allowFullscreen = true;
+                iframe.setAttribute("referrerpolicy", "no-referrer");
+                iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+                frameWrap.appendChild(iframe);
+              } else {
+                const metaPlaceholder = document.createElement("div");
+                metaPlaceholder.className = "al-empty";
+                metaPlaceholder.style.height = "100%";
+                metaPlaceholder.style.display = "flex";
+                metaPlaceholder.style.alignItems = "center";
+                metaPlaceholder.style.justifyContent = "center";
+                metaPlaceholder.textContent = sourceTypeLabel(item.sourceType);
+                frameWrap.appendChild(metaPlaceholder);
+              }
+
+              const info = document.createElement("div");
+              info.className = "al-replay-info";
+
+              const textBlock = document.createElement("div");
+              const compLine = document.createElement("div");
+              compLine.className = "al-replay-comp";
+              compLine.textContent =
+                (item.competition || "Match") +
+                (item.date ? " • " + item.date : "") +
+                " • " +
+                sourceTypeLabel(item.sourceType);
+
+              const titleLine = document.createElement("div");
+              titleLine.className = "al-replay-title";
+              titleLine.textContent = item.title || "Untitled Replay";
+
+              textBlock.appendChild(compLine);
+              textBlock.appendChild(titleLine);
+
+              const btnGroup = document.createElement("div");
+              btnGroup.className = "al-btn-group";
+
+              if (item.sourceType !== "metadata_only" && isValidHttpUrl(item.url)) {
+                const openBtn = document.createElement("button");
+                openBtn.type = "button";
+                openBtn.className = "al-btn is-active";
+                openBtn.textContent = "Open in Studio";
+                openBtn.addEventListener("click", function () {
+                  loadSourceIntoPlayer(
+                    item.url,
+                    item.title || "Replay",
+                    item.sourceType === "server_video" ? "video" : "iframe"
+                  );
+                });
+                btnGroup.appendChild(openBtn);
+              }
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "al-btn";
+              delBtn.textContent = "Delete";
+              delBtn.addEventListener("click", function () {
+                replaysStore = replaysStore.filter((r) => r.id !== item.id);
+                writeJson(KEYS.replays, replaysStore);
+                renderReplayViews();
+              });
+              btnGroup.appendChild(delBtn);
+
+              info.appendChild(textBlock);
+              info.appendChild(btnGroup);
+
+              article.appendChild(frameWrap);
+              article.appendChild(info);
+              replaysGrid.appendChild(article);
+            });
+          }
+        }
+
+        if (serverReplayList) {
+          serverReplayList.innerHTML = "";
+          if (!replaysStore.length) {
+            const empty = document.createElement("div");
+            empty.className = "al-empty";
+            empty.textContent = "No server replay entries synced yet.";
+            serverReplayList.appendChild(empty);
+          } else {
+            replaysStore.forEach((item) => {
+              const card = document.createElement("div");
+              card.className = "al-ch-card";
+
+              const topWrap = document.createElement("div");
+              const topRow = document.createElement("div");
+              topRow.className = "al-ch-top";
+
+              const nameEl = document.createElement("span");
+              nameEl.className = "al-ch-name";
+              nameEl.textContent = item.title || "Replay";
+
+              const badgeEl = document.createElement("span");
+              badgeEl.className = "al-ch-q";
+              badgeEl.textContent = sourceTypeLabel(item.sourceType);
+
+              topRow.appendChild(nameEl);
+              topRow.appendChild(badgeEl);
+
+              const metaEl = document.createElement("div");
+              metaEl.className = "al-ch-meta";
+              metaEl.textContent = (item.competition || "Match") + (item.date ? " • " + item.date : "");
+
+              topWrap.appendChild(topRow);
+              topWrap.appendChild(metaEl);
+
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "al-btn";
+              btn.textContent = item.sourceType !== "metadata_only" && isValidHttpUrl(item.url) ? "Play" : "Info";
+              btn.addEventListener("click", function () {
+                if (item.sourceType !== "metadata_only" && isValidHttpUrl(item.url)) {
+                  loadSourceIntoPlayer(
+                    item.url,
+                    item.title || "Replay",
+                    item.sourceType === "server_video" ? "video" : "iframe"
+                  );
+                } else if (p19Status) {
+                  p19Status.textContent = "Metadata entry: " + item.title + " (" + (item.competition || "") + ")";
+                }
+              });
+
+              card.appendChild(topWrap);
+              card.appendChild(btn);
+              serverReplayList.appendChild(card);
+            });
+          }
+        }
+      }
+
+      async function pushReplayToServer(record) {
+        saveReplayCfg();
+        const endpoint = p19EndpointInput ? p19EndpointInput.value.trim() : "";
+        if (!isValidHttpUrl(endpoint)) return;
+        const headers = { "Content-Type": "application/json" };
+        const token = p19ApiKeyInput ? p19ApiKeyInput.value.trim() : "";
+        if (token) headers.Authorization = "Bearer " + token;
+
+        try {
+          const res = await window.fetch(endpoint, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(record)
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (p19Status) {
+            p19Status.className = "al-status-text";
+            p19Status.textContent = "Synced replay entry to server: " + record.title;
+          }
+        } catch (err) {
+          if (p19Status) {
+            p19Status.className = "al-status-text al-status-error";
+            p19Status.textContent = "Saved locally; server POST failed (" + err.message + ")";
+          }
+        }
+      }
+
+      function addReplayRecord(entry) {
+        const record = {
+          id: entry.id || String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+          title: String(entry.title || "").trim(),
+          competition: String(entry.competition || "Competition").trim(),
+          date: entry.date || new Date().toISOString().slice(0, 10),
+          category: entry.category || "highlights",
+          sourceType: entry.sourceType || "metadata_only",
+          url: isValidHttpUrl(entry.url) ? String(entry.url).trim() : ""
+        };
+        if (!record.title) return null;
+
+        replaysStore = [record, ...replaysStore].slice(0, 100);
+        writeJson(KEYS.replays, replaysStore);
+        renderReplayViews();
+        pushReplayToServer(record);
+        return record;
+      }
+
+      function handleReplayFormSubmit(openInStudio) {
+        const title = ((p15TitleInput && p15TitleInput.value) || "").trim();
+        if (!title) {
+          if (p15Status) {
+            p15Status.className = "al-status-text al-status-error";
+            p15Status.textContent = "Please enter a replay title.";
+          }
+          return;
+        }
+        const comp = ((p15CompInput && p15CompInput.value) || "").trim() || "Competition";
+        const dateVal = (p15DateInput && p15DateInput.value) || new Date().toISOString().slice(0, 10);
+        const category = (p15KindSelect && p15KindSelect.value) || "highlights";
+        const sourceType = (p15SourceTypeSelect && p15SourceTypeSelect.value) || "official_link";
+        const rawUrl = ((p15EmbedInput && p15EmbedInput.value) || "").trim();
+
+        const created = addReplayRecord({
+          title: title,
+          competition: comp,
+          date: dateVal,
+          category: category,
+          sourceType: sourceType,
+          url: rawUrl
+        });
+
+        if (openInStudio && created && created.sourceType !== "metadata_only" && isValidHttpUrl(created.url)) {
+          loadSourceIntoPlayer(
+            created.url,
+            created.title,
+            created.sourceType === "server_video" ? "video" : "iframe"
+          );
+        }
+
+        if (p15TitleInput) p15TitleInput.value = "";
+        if (p15EmbedInput) p15EmbedInput.value = "";
+        if (p15Status) {
+          p15Status.className = "al-status-text";
+          p15Status.textContent = "Added replay entry: " + title;
+        }
+      }
+
+      p15FilterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          activeReplayCategory = btn.getAttribute("data-p15-filter") || "all";
+          p15FilterBtns.forEach((b) => {
+            b.classList.toggle("is-active", (b.getAttribute("data-p15-filter") || "all") === activeReplayCategory);
+          });
+          renderReplayViews();
+        });
+      });
+
+      if (p15SearchInput) p15SearchInput.addEventListener("input", renderReplayViews);
+      if (p15CreateCardBtn) p15CreateCardBtn.addEventListener("click", function () { handleReplayFormSubmit(false); });
+      if (p15OpenStudioBtn) p15OpenStudioBtn.addEventListener("click", function () { handleReplayFormSubmit(true); });
+
+      if (p19SyncBtn) {
+        p19SyncBtn.addEventListener("click", async function () {
+          saveReplayCfg();
+          const endpoint = p19EndpointInput ? p19EndpointInput.value.trim() : "";
+          if (!isValidHttpUrl(endpoint)) {
+            renderReplayViews();
+            if (p19Status) {
+              p19Status.className = "al-status-text";
+              p19Status.textContent = "Showing local replay archive (" + replaysStore.length + " entries).";
+            }
+            return;
+          }
+          const headers = { "Content-Type": "application/json" };
+          const token = p19ApiKeyInput ? p19ApiKeyInput.value.trim() : "";
+          if (token) headers.Authorization = "Bearer " + token;
+
+          try {
+            const res = await window.fetch(endpoint, { headers: headers });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : Array.isArray(data.replays) ? data.replays : [];
+            replaysStore = list;
+            writeJson(KEYS.replays, replaysStore);
+            renderReplayViews();
+            if (p19Status) {
+              p19Status.className = "al-status-text";
+              p19Status.textContent = "Synced " + replaysStore.length + " replay entries from server.";
+            }
+          } catch (err) {
+            if (p19Status) {
+              p19Status.className = "al-status-text al-status-error";
+              p19Status.textContent = "Server sync failed: " + err.message;
+            }
+          }
+        });
+      }
+
+      if (p19RecordCurrentBtn) {
+        p19RecordCurrentBtn.addEventListener("click", function () {
+          const title = ((studioTitle && studioTitle.textContent) || "").replace(/^Arena Live\s*—\s*/i, "").trim();
+          const activeSrc =
+            directVideoPlayer && directVideoPlayer.style.display !== "none"
+              ? directVideoPlayer.src
+              : mainPlayer
+              ? mainPlayer.getAttribute("src")
+              : "";
+          if (!title || title === "Broadcast Studio") {
+            if (p19Status) {
+              p19Status.className = "al-status-text al-status-error";
+              p19Status.textContent = "Load a source first or add a replay entry in the form above.";
+            }
+            return;
+          }
+          addReplayRecord({
+            title: title,
+            competition: "Studio Entry",
+            date: new Date().toISOString().slice(0, 10),
+            category: "full",
+            sourceType: isDirectVideoUrl(activeSrc) ? "server_video" : "official_link",
+            url: activeSrc
+          });
+        });
+      }
+
+      // Part 17: Backup Servers & Clock
+      const p17ServerA = document.getElementById("alP17ServerA");
+      const p17ServerB = document.getElementById("alP17ServerB");
+      const p17UseA = document.getElementById("alP17UseServerA");
+      const p17UseB = document.getElementById("alP17UseServerB");
+      const p17Blank = document.getElementById("alP17BlankPlayer");
+      const p17ServerStatus = document.getElementById("alP17ServerStatus");
+
+      function applyBackupServer(inputEl, serverLabel) {
+        const val = inputEl ? inputEl.value.trim() : "";
+        if (!isValidHttpUrl(val)) {
+          if (p17ServerStatus) {
+            p17ServerStatus.className = "al-status-text al-status-error";
+            p17ServerStatus.textContent = serverLabel + " URL is empty or invalid.";
+          }
+          return;
+        }
+        if (p17ServerStatus) {
+          p17ServerStatus.className = "al-status-text";
+          p17ServerStatus.textContent = "Active server: " + serverLabel;
+        }
+        loadSourceIntoPlayer(val, serverLabel);
+      }
+
+      if (p17UseA) {
+        p17UseA.addEventListener("click", function () {
+          p17UseA.classList.add("is-active");
+          if (p17UseB) p17UseB.classList.remove("is-active");
+          applyBackupServer(p17ServerA, "Server 1");
+        });
+      }
+      if (p17UseB) {
+        p17UseB.addEventListener("click", function () {
+          p17UseB.classList.add("is-active");
+          if (p17UseA) p17UseA.classList.remove("is-active");
+          applyBackupServer(p17ServerB, "Server 2");
+        });
+      }
+      if (p17Blank) {
+        p17Blank.addEventListener("click", function () {
+          if (p17UseA) p17UseA.classList.remove("is-active");
+          if (p17UseB) p17UseB.classList.remove("is-active");
+          clearPlayerSource();
+          if (p17ServerStatus) {
+            p17ServerStatus.className = "al-status-text";
+            p17ServerStatus.textContent = "Active server: Standby";
+          }
+        });
+      }
+
+      const clockDisplay = document.getElementById("alP17ClockDisplay");
+      const periodBadge = document.getElementById("alP17PeriodBadge");
+      const startClockBtn = document.getElementById("alP17StartClock");
+      const pauseClockBtn = document.getElementById("alP17PauseClock");
+      const resetClockBtn = document.getElementById("alP17ResetClock");
+      const toggleHalfBtn = document.getElementById("alP17ToggleHalf");
+
+      let clockSeconds = 0;
+      let clockInterval = null;
+      let secondHalf = false;
+
+      function renderClock() {
+        if (!clockDisplay) return;
+        const m = Math.floor(clockSeconds / 60);
+        const s = clockSeconds % 60;
+        clockDisplay.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      if (startClockBtn) {
+        startClockBtn.addEventListener("click", function () {
+          if (clockInterval !== null) return;
+          clockInterval = window.setInterval(function () {
+            clockSeconds += 1;
+            renderClock();
+          }, 1000);
+        });
+      }
+      if (pauseClockBtn) {
+        pauseClockBtn.addEventListener("click", function () {
+          if (clockInterval !== null) {
+            window.clearInterval(clockInterval);
+            clockInterval = null;
+          }
+        });
+      }
+      if (resetClockBtn) {
+        resetClockBtn.addEventListener("click", function () {
+          if (clockInterval !== null) {
+            window.clearInterval(clockInterval);
+            clockInterval = null;
+          }
+          clockSeconds = 0;
+          renderClock();
+        });
+      }
+      if (toggleHalfBtn && periodBadge) {
+        toggleHalfBtn.addEventListener("click", function () {
+          secondHalf = !secondHalf;
+          periodBadge.textContent = secondHalf ? "2ND HALF" : "1ST HALF";
+          if (secondHalf && clockSeconds < 45 * 60) {
+            clockSeconds = 45 * 60;
+            renderClock();
+          }
+        });
+      }
+
+      // Part 13: Timeline & Lineup
+      const p13MinInput = document.getElementById("alP13MinuteInput");
+      const p13EventInput = document.getElementById("alP13EventInput");
+      const p13ClipUrlInput = document.getElementById("alP13ClipUrlInput");
+      const p13AddBtn = document.getElementById("alP13AddMomentBtn");
+      const p13MomentsGrid = document.getElementById("alP13MomentsGrid");
+      const p13HomeForm = document.getElementById("alP13HomeFormation");
+      const p13AwayForm = document.getElementById("alP13AwayFormation");
+      const p13SaveLineup = document.getElementById("alP13SaveLineupBtn");
+      const p13LineupStatus = document.getElementById("alP13LineupStatus");
+
+      const savedLineup = readJson(KEYS.lineup, null);
+      if (savedLineup) {
+        if (p13HomeForm) p13HomeForm.value = savedLineup.home || "";
+        if (p13AwayForm) p13AwayForm.value = savedLineup.away || "";
+        if (p13LineupStatus && (savedLineup.home || savedLineup.away)) {
+          p13LineupStatus.textContent = "Home: " + (savedLineup.home || "-") + " | Away: " + (savedLineup.away || "-");
+        }
+      }
+
+      if (p13AddBtn && p13MomentsGrid) {
+        p13AddBtn.addEventListener("click", function () {
+          const evText = p13EventInput ? p13EventInput.value.trim() : "";
+          if (!evText) {
+            if (p13LineupStatus) {
+              p13LineupStatus.className = "al-status-text al-status-error";
+              p13LineupStatus.textContent = "Enter a match moment description.";
+            }
+            return;
+          }
+          const rawMin = p13MinInput ? p13MinInput.value.trim() : "";
+          const minLabel = rawMin ? (rawMin.endsWith("'") ? rawMin : rawMin + "'") : "LIVE'";
+          const clipUrl = p13ClipUrlInput ? p13ClipUrlInput.value.trim() : "";
+
+          const card = document.createElement("div");
+          card.className = "al-ch-card";
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "al-ch-name";
+          title.textContent = minLabel + " — " + evText;
+          const meta = document.createElement("div");
+          meta.className = "al-ch-meta";
+          meta.textContent = isValidHttpUrl(clipUrl) ? clipUrl : "Timeline note";
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "al-btn";
+          btn.textContent = isValidHttpUrl(clipUrl) ? "Load Clip" : "Focus";
+          btn.addEventListener("click", function () {
+            if (isValidHttpUrl(clipUrl)) {
+              loadSourceIntoPlayer(clipUrl, minLabel + " — " + evText);
+            } else if (p13LineupStatus) {
+              p13LineupStatus.className = "al-status-text";
+              p13LineupStatus.textContent = "Selected moment: " + minLabel + " — " + evText;
+            }
+          });
+
+          card.appendChild(info);
+          card.appendChild(btn);
+          p13MomentsGrid.prepend(card);
+
+          if (p13MinInput) p13MinInput.value = "";
+          if (p13EventInput) p13EventInput.value = "";
+          if (p13ClipUrlInput) p13ClipUrlInput.value = "";
+          if (p13LineupStatus) {
+            p13LineupStatus.className = "al-status-text";
+            p13LineupStatus.textContent = "Added moment: " + minLabel + " — " + evText;
+          }
+        });
+      }
+
+      if (p13SaveLineup && p13LineupStatus) {
+        p13SaveLineup.addEventListener("click", function () {
+          const h = p13HomeForm ? p13HomeForm.value.trim() : "";
+          const a = p13AwayForm ? p13AwayForm.value.trim() : "";
+          writeJson(KEYS.lineup, { home: h, away: a });
+          p13LineupStatus.className = "al-status-text";
+          p13LineupStatus.textContent = "Home: " + (h || "Unset") + " | Away: " + (a || "Unset");
+        });
+      }
+
+      // Part 14: Match Stats & Commentary Switcher
+      const p14HomePoss = document.getElementById("alP14HomePoss");
+      const p14AwayPoss = document.getElementById("alP14AwayPoss");
+      const p14HomeShots = document.getElementById("alP14HomeShots");
+      const p14AwayShots = document.getElementById("alP14AwayShots");
+      const p14SyncBtn = document.getElementById("alP14SyncStatsBtn");
+      const p14StatsSummary = document.getElementById("alP14StatsSummary");
+      const p14LangBtns = Array.from(document.querySelectorAll("#alP14LangGroup .al-btn"));
+      const p14SendTrackBtn = document.getElementById("alP14SendTrackBtn");
+      const p14TrackStatus = document.getElementById("alP14TrackStatus");
+      let selectedTrack = "Arabic Commentary";
+
+      const savedStats = readJson(KEYS.stats, null);
+      if (savedStats) {
+        if (p14HomePoss && savedStats.hp) p14HomePoss.value = savedStats.hp;
+        if (p14AwayPoss && savedStats.ap) p14AwayPoss.value = savedStats.ap;
+        if (p14HomeShots && savedStats.hs) p14HomeShots.value = savedStats.hs;
+        if (p14AwayShots && savedStats.as) p14AwayShots.value = savedStats.as;
+      }
+
+      function renderStatsSummary() {
+        if (!p14StatsSummary) return;
+        const hp = (p14HomePoss && p14HomePoss.value) || "50";
+        const ap = (p14AwayPoss && p14AwayPoss.value) || "50";
+        const hs = ((p14HomeShots && p14HomeShots.value) || "").trim();
+        const as = ((p14AwayShots && p14AwayShots.value) || "").trim();
+        let text = "Possession: " + hp + "% vs " + ap + "%";
+        if (hs || as) {
+          text += " | Shots: " + (hs || "0") + " vs " + (as || "0");
+        }
+        p14StatsSummary.textContent = text;
+        writeJson(KEYS.stats, { hp: hp, ap: ap, hs: hs, as: as });
+      }
+
+      if (p14SyncBtn) p14SyncBtn.addEventListener("click", renderStatsSummary);
+
+      p14LangBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          selectedTrack = btn.getAttribute("data-p14-lang") || "Arabic Commentary";
+          p14LangBtns.forEach((b) => {
+            b.classList.toggle("is-active", (b.getAttribute("data-p14-lang") || "") === selectedTrack);
+          });
+          if (p14TrackStatus) {
+            p14TrackStatus.textContent = "Selected track: " + selectedTrack;
+          }
+        });
+      });
+
+      if (p14SendTrackBtn && p14TrackStatus) {
+        p14SendTrackBtn.addEventListener("click", function () {
+          p14TrackStatus.textContent = "Active commentary preference: " + selectedTrack;
+        });
+      }
+
+      // Part 18: Pinned Slots & URL Check
+      const p18LabelInput = document.getElementById("alP18SlotLabel");
+      const p18UrlInput = document.getElementById("alP18SlotUrl");
+      const p18SaveBtn = document.getElementById("alP18SaveSlotBtn");
+      const p18ClearBtn = document.getElementById("alP18ClearSlotsBtn");
+      const p18Grid = document.getElementById("alP18PinnedGrid");
+      const p18Status = document.getElementById("alP18Status");
+      const p18CheckInput = document.getElementById("alP18CheckInput");
+      const p18CheckBtn = document.getElementById("alP18CheckBtn");
+      const p18CheckResult = document.getElementById("alP18CheckResult");
+
+      function renderPinnedSlots() {
+        if (!p18Grid) return;
+        const list = readJson(KEYS.pinned, []);
+        p18Grid.innerHTML = "";
+        if (!Array.isArray(list) || !list.length) {
+          const empty = document.createElement("div");
+          empty.className = "al-empty";
+          empty.textContent = "No pinned slots yet.";
+          p18Grid.appendChild(empty);
+          return;
+        }
+        list.forEach((slot) => {
+          const card = document.createElement("div");
+          card.className = "al-ch-card";
+          const info = document.createElement("div");
+          const name = document.createElement("div");
+          name.className = "al-ch-name";
+          name.textContent = slot.label || "Slot";
+          const meta = document.createElement("div");
+          meta.className = "al-ch-meta";
+          meta.textContent = slot.url || "";
+          info.appendChild(name);
+          info.appendChild(meta);
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "al-btn";
+          openBtn.textContent = "Load";
+          openBtn.addEventListener("click", function () {
+            loadSourceIntoPlayer(slot.url, slot.label || "Pinned Slot");
+          });
+
+          card.appendChild(info);
+          card.appendChild(openBtn);
+          p18Grid.appendChild(card);
+        });
+      }
+
+      if (p18SaveBtn) {
+        p18SaveBtn.addEventListener("click", function () {
+          const label = ((p18LabelInput && p18LabelInput.value) || "").trim();
+          const url = ((p18UrlInput && p18UrlInput.value) || "").trim();
+          if (!label || !isValidHttpUrl(url)) {
+            if (p18Status) {
+              p18Status.className = "al-status-text al-status-error";
+              p18Status.textContent = "Provide both a slot label and a valid https:// URL.";
+            }
+            return;
+          }
+          const current = readJson(KEYS.pinned, []);
+          const next = [{ label: label, url: url }, ...current].slice(0, 20);
+          writeJson(KEYS.pinned, next);
+          renderPinnedSlots();
+          if (p18LabelInput) p18LabelInput.value = "";
+          if (p18UrlInput) p18UrlInput.value = "";
+          if (p18Status) {
+            p18Status.className = "al-status-text";
+            p18Status.textContent = "Pinned: " + label;
+          }
+        });
+      }
+
+      if (p18ClearBtn) {
+        p18ClearBtn.addEventListener("click", function () {
+          writeJson(KEYS.pinned, []);
+          renderPinnedSlots();
+          if (p18Status) {
+            p18Status.className = "al-status-text";
+            p18Status.textContent = "Cleared pinned slots.";
+          }
+        });
+      }
+
+      if (p18CheckBtn && p18CheckInput && p18CheckResult) {
+        p18CheckBtn.addEventListener("click", function () {
+          const candidate = p18CheckInput.value.trim();
+          const verdict = evaluateUrlSafety(candidate);
+          if (!verdict.safe || !isValidHttpUrl(candidate)) {
+            p18CheckResult.className = "al-status-text al-status-error";
+            p18CheckResult.textContent = "Rejected URL (" + (verdict.reason || "invalid") + ")";
+            return;
+          }
+          p18CheckResult.className = "al-status-text";
+          p18CheckResult.textContent = "Valid URL: " + candidate;
+          loadSourceIntoPlayer(candidate, "Validated Feed");
+        });
+      }
+
+      // Settings Management (Theme, Language & RTL, Refresh Interval, Player Mode)
+      const themeSelect = document.getElementById("alThemeSelect");
+      const langSelect = document.getElementById("alLangSelect");
+      const refreshSelect = document.getElementById("alRefreshIntervalSelect");
+      const defaultPlayerSelect = document.getElementById("alDefaultPlayerSelect");
+      const notificationsToggle = document.getElementById("alNotificationsToggle");
+      const saveSettingsBtn = document.getElementById("alSaveSettingsBtn");
+      const settingsStatus = document.getElementById("alSettingsStatus");
+
+      function applySettingsToUi(cfg) {
+        const theme = cfg.theme === "light" ? "light" : "dark";
+        const lang = ["en", "fr", "ar"].includes(cfg.lang) ? cfg.lang : "en";
+        const refreshSec = Number(cfg.refreshInterval || 0);
+        const defMode = cfg.defaultPlayerMode || "auto";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+        if (themeSelect) themeSelect.value = theme;
+        if (langSelect) langSelect.value = lang;
+        if (refreshSelect) refreshSelect.value = String(refreshSec);
+        if (defaultPlayerSelect) defaultPlayerSelect.value = defMode;
+        if (playerModeSelect && !playerModeSelect.dataset.userTouched) {
+          playerModeSelect.value = defMode;
+        }
+        if (notificationsToggle && typeof cfg.notifications === "boolean") {
+          notificationsToggle.checked = cfg.notifications;
+        }
+
+        const dict = I18N[lang] || I18N.en;
+        const navStudio = document.getElementById("navStudioBtn");
+        const navMatches = document.getElementById("navMatchesBtn");
+        const navChannels = document.getElementById("navChannelsBtn");
+        const navReplays = document.getElementById("navReplaysBtn");
+        const navSettings = document.getElementById("navSettingsBtn");
+
+        if (navStudio) navStudio.textContent = dict.studio;
+        if (navMatches) navMatches.textContent = dict.matches;
+        if (navChannels) navChannels.textContent = dict.channels;
+        if (navReplays) navReplays.textContent = dict.replays;
+        if (navSettings) navSettings.textContent = dict.settings;
+
+        if (refreshTimerId !== null) {
+          window.clearInterval(refreshTimerId);
+          refreshTimerId = null;
+        }
+        if (refreshSec > 0) {
+          refreshTimerId = window.setInterval(function () {
+            if (isValidHttpUrl(matchesApiInput && matchesApiInput.value)) {
+              fetchMatchesFromEndpoint();
+            }
+          }, refreshSec * 1000);
+        }
+      }
+
+      if (playerModeSelect) {
+        playerModeSelect.addEventListener("change", function () {
+          playerModeSelect.dataset.userTouched = "1";
+        });
+      }
+
+      if (saveSettingsBtn) {
+        saveSettingsBtn.addEventListener("click", function () {
+          const cfg = {
+            theme: themeSelect ? themeSelect.value : "dark",
+            lang: langSelect ? langSelect.value : "en",
+            refreshInterval: refreshSelect ? Number(refreshSelect.value) : 0,
+            defaultPlayerMode: defaultPlayerSelect ? defaultPlayerSelect.value : "auto",
+            notifications: notificationsToggle ? Boolean(notificationsToggle.checked) : true
+          };
+          writeJson(KEYS.settings, cfg);
+          applySettingsToUi(cfg);
+          if (settingsStatus) {
+            settingsStatus.className = "al-status-text";
+            settingsStatus.textContent = "Saved settings (" + cfg.theme + ", " + cfg.lang.toUpperCase() + ").";
+          }
+        });
+      }
+
+      // Shield manual scan & clear
+      if (scanNowBtn) {
+        scanNowBtn.addEventListener("click", function () {
+          hardenAllIframes();
+          if (shieldStatusEl) {
+            shieldStatusEl.className = "al-status-text";
+            shieldStatusEl.textContent = "Scanned iframes and applied sandbox attributes.";
+          }
+        });
+      }
+      if (clearLogBtn) {
+        clearLogBtn.addEventListener("click", function () {
+          shieldLogs.length = 0;
+          blockedCount = 0;
+          if (blockedCountEl) blockedCountEl.textContent = "0 Blocked";
+          if (logBox) logBox.textContent = "No blocked popups or matching keywords yet.";
+          if (shieldStatusEl) {
+            shieldStatusEl.className = "al-status-text";
+            shieldStatusEl.textContent = "Shield log cleared.";
+          }
+        });
+      }
+
+      const iframeObserver = new MutationObserver(function (mutations) {
+        let shouldHarden = false;
+        for (let i = 0; i < mutations.length; i += 1) {
+          const m = mutations[i];
+          if (m.type === "childList" || (m.type === "attributes" && (m.attributeName === "src" || m.attributeName === "sandbox"))) {
+            shouldHarden = true;
+            break;
+          }
+        }
+        if (shouldHarden) hardenAllIframes();
+      });
+
+      iframeObserver.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src", "sandbox"]
+      });
+
+      // Initial Boot
+      applySettingsToUi(readJson(KEYS.settings, { theme: "dark", lang: "en", refreshInterval: 0, defaultPlayerMode: "auto" }));
+      hardenAllIframes();
+      renderClock();
+      renderStatsSummary();
+      renderFavoritesPanel();
+      renderPinnedSlots();
+      renderReplayViews();
+      filterChannels();
+      switchView("studio", false);
+
+      if (isValidHttpUrl(matchesApiInput && matchesApiInput.value)) {
+        fetchMatchesFromEndpoint();
+      }
+    })();
+  </script>
+</body>
+</html>

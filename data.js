@@ -1,0 +1,352 @@
+window.UI_TRANSLATIONS = {
+  fr: {
+    page_title: "ARENA LIVE — Centre Sportif Mondial",
+    search_placeholder: "Rechercher équipe, ligue, match...",
+    sport_all: "Tous",
+    sport_football: "⚽ Football",
+    sport_basketball: "🏀 Basketball",
+    sport_handball: "🤾 Handball",
+    sport_tennis: "🎾 Tennis",
+    sport_motorsport: "🏎️ Sport Auto",
+    hero_badge: "Couverture mondiale en direct et archives",
+    hero_title: "Hub des Matchs, Scores & Rediffusions",
+    hero_desc: "Suivez les rencontres en cours, le calendrier à venir et les replays multi-sports dans une interface unifiée.",
+    stat_live: "En direct",
+    stat_upcoming: "À venir",
+    stat_replay: "Rediffusions",
+    status_all: "Tous les matchs",
+    status_live: "🔴 En direct",
+    status_upcoming: "🕒 À venir",
+    status_replay: "📼 Rediffusions",
+    league_label: "Compétition :",
+    all_leagues: "Toutes les compétitions",
+    grid_all: "Tous les matchs et compétitions",
+    grid_live: "Matchs en direct",
+    grid_upcoming: "Matchs à venir",
+    grid_replay: "Rediffusions et résumés",
+    grid_fav: "Matchs favoris",
+    matches_count: "match(s)",
+    open_center: "Ouvrir le centre →",
+    empty_title: "Aucun match trouvé",
+    empty_desc: "Essayez de modifier le sport, la compétition ou votre recherche.",
+    empty_reset: "Réinitialiser les filtres",
+    modal_back: "← Retour",
+    meta_sport: "Sport",
+    meta_league: "Compétition",
+    meta_stadium: "Stade / Salle",
+    meta_round: "Journée / Phase",
+    footer_left: "ARENA LIVE — Plateforme multi-sports et scores",
+    footer_right: "Prêt pour GitHub & DigitalPlat One"
+  },
+  ar: {
+    page_title: "ARENA LIVE — مركز الرياضة العالمي",
+    search_placeholder: "ابحث عن فريق، بطولة، أو مباراة...",
+    sport_all: "الكل",
+    sport_football: "⚽ كرة القدم",
+    sport_basketball: "🏀 كرة السلة",
+    sport_handball: "🤾 كرة اليد",
+    sport_tennis: "🎾 التنس",
+    sport_motorsport: "🏎️ سباقات",
+    hero_badge: "تغطية حية ومستمرة لبطولات العالم",
+    hero_title: "مركز المباريات والنتائج والملخصات",
+    hero_desc: "تابع المباريات الجارية، المواعيد القادمة، وأرشيف المواجهات المسجلة عبر مختلف الرياضات في واجهة موحّدة.",
+    stat_live: "مباشر الآن",
+    stat_upcoming: "مباريات قادمة",
+    stat_replay: "مسجّلة / ملخصات",
+    status_all: "جميع المباريات",
+    status_live: "🔴 مباشر الآن",
+    status_upcoming: "🕒 قادمة",
+    status_replay: "📼 مسجّلة / ملخصات",
+    league_label: "البطولة:",
+    all_leagues: "كل البطولات والدوريات",
+    grid_all: "جميع المباريات والبطولات",
+    grid_live: "المباريات المباشرة الآن",
+    grid_upcoming: "المباريات القادمة",
+    grid_replay: "المباريات المسجلة والملخصات",
+    grid_fav: "المباريات المفضلة",
+    matches_count: "مباراة",
+    open_center: "افتح المركز ←",
+    empty_title: "لا توجد مباريات مطابقة لبحثك",
+    empty_desc: "جرّب تغيير الرياضة، البطولة، أو مسح نص البحث.",
+    empty_reset: "إعادة ضبط الفلاتر",
+    modal_back: "→ رجوع",
+    meta_sport: "الرياضة",
+    meta_league: "البطولة",
+    meta_stadium: "الملعب / القاعة",
+    meta_round: "الجولة / المرحلة",
+    footer_left: "ARENA LIVE — منصة بيانات رياضية وجدولة مباريات",
+    footer_right: "جاهز لـ GitHub و DigitalPlat One"
+  },
+  en: {
+    page_title: "ARENA LIVE — Global Sports Hub",
+    search_placeholder: "Search team, league, match...",
+    sport_all: "All",
+    sport_football: "⚽ Football",
+    sport_basketball: "🏀 Basketball",
+    sport_handball: "🤾 Handball",
+    sport_tennis: "🎾 Tennis",
+    sport_motorsport: "🏎️ Motorsport",
+    hero_badge: "Live global coverage & match archives",
+    hero_title: "Matches, Live Scores & Replays Hub",
+    hero_desc: "Track live matches, upcoming fixtures, and recorded highlights across global sports in one unified interface.",
+    stat_live: "Live now",
+    stat_upcoming: "Upcoming",
+    stat_replay: "Replays",
+    status_all: "All matches",
+    status_live: "🔴 Live now",
+    status_upcoming: "🕒 Upcoming",
+    status_replay: "📼 Replays",
+    league_label: "League:",
+    all_leagues: "All leagues & competitions",
+    grid_all: "All matches & competitions",
+    grid_live: "Live matches now",
+    grid_upcoming: "Upcoming matches",
+    grid_replay: "Replays & highlights",
+    grid_fav: "Favorite matches",
+    matches_count: "match(es)",
+    open_center: "Open center →",
+    empty_title: "No matching matches found",
+    empty_desc: "Try changing the sport, league, or clearing your search query.",
+    empty_reset: "Reset filters",
+    modal_back: "← Back",
+    meta_sport: "Sport",
+    meta_league: "League",
+    meta_stadium: "Venue",
+    meta_round: "Round / Stage",
+    footer_left: "ARENA LIVE — Multi-sport scores & schedule platform",
+    footer_right: "Ready for GitHub & DigitalPlat One"
+  }
+};
+
+window.MATCHES_DATA = [
+  {
+    id: "m-101",
+    sport: "football",
+    sportLabel: { fr: "Football", ar: "كرة القدم", en: "Football" },
+    league: "PREMIER LEAGUE",
+    home: "Manchester City",
+    away: "Fulham",
+    homeCode: "MCI",
+    awayCode: "FUL",
+    homeLogo: "https://crests.football-data.org/65.png",
+    awayLogo: "https://crests.football-data.org/63.png",
+    colors: ["#38bdf8", "#1e293b"],
+    status: "live",
+    score: "2 - 1",
+    timeLabel: { fr: "68' • En direct", ar: "68' • مباشر", en: "68' • Live" },
+    stadium: "Etihad Stadium",
+    round: { fr: "Journée 12", ar: "الجولة 12", en: "Matchday 12" },
+    sources: [
+      {
+        name: { fr: "Lecteur vidéo / Stream", ar: "مشغّل الفيديو / البث", en: "Video / Stream Player" },
+        type: "hls",
+        url: "",
+        note: {
+          fr: "Ajoutez un lien .m3u8 ou iframe https valide dans data.js pour lancer le lecteur.",
+          ar: "أضف رابط .m3u8 أو iframe https صالحاً في data.js لتشغيل المشغّل.",
+          en: "Add a valid .m3u8 or https iframe URL in data.js to launch the player."
+        }
+      },
+      {
+        name: { fr: "Centre des scores", ar: "مركز النتائج", en: "Scoreboard" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Suivi en direct du score et des actions.", ar: "متابعة فورية للنتيجة والأحداث.", en: "Live score and key events tracking." }
+      },
+      {
+        name: { fr: "Statistiques", ar: "الإحصائيات", en: "Stats" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Possession : 64% - 36% | Tirs : 14 - 5", ar: "الاستحواذ: 64% - 36% | التسديدات: 14 - 5", en: "Possession: 64% - 36% | Shots: 14 - 5" }
+      }
+    ]
+  },
+  {
+    id: "m-102",
+    sport: "football",
+    sportLabel: { fr: "Football", ar: "كرة القدم", en: "Football" },
+    league: "LALIGA",
+    home: "Alavés",
+    away: "Deportivo",
+    homeCode: "ALA",
+    awayCode: "DEP",
+    homeLogo: "https://crests.football-data.org/78.png",
+    awayLogo: "https://crests.football-data.org/560.png",
+    colors: ["#1d4ed8", "#4338ca"],
+    status: "live",
+    score: "1 - 1",
+    timeLabel: { fr: "54' • En direct", ar: "54' • مباشر", en: "54' • Live" },
+    stadium: "Mendizorrotza",
+    round: { fr: "Journée 14", ar: "الجولة 14", en: "Matchday 14" },
+    sources: [
+      {
+        name: { fr: "Lecteur vidéo / Stream", ar: "مشغّل الفيديو / البث", en: "Video / Stream Player" },
+        type: "iframe",
+        url: "",
+        note: { fr: "Aucun flux vidéo configuré pour ce match.", ar: "لا يوجد رابط بث مضمّن لهذه المباراة حالياً.", en: "No video stream URL configured for this match." }
+      },
+      {
+        name: { fr: "Centre des scores", ar: "مركز النتائج", en: "Scoreboard" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Match nul disputé en seconde période.", ar: "مباراة متكافئة في الشوط الثاني.", en: "Competitive second half action." }
+      }
+    ]
+  },
+  {
+    id: "m-103",
+    sport: "football",
+    sportLabel: { fr: "Football", ar: "كرة القدم", en: "Football" },
+    league: "LIGUE 1 TUNISIE",
+    home: "Espérance de Tunis",
+    away: "Club Africain",
+    homeCode: "EST",
+    awayCode: "CA",
+    homeLogo: "",
+    awayLogo: "",
+    colors: ["#dc2626", "#ca8a04"],
+    status: "upcoming",
+    score: "VS",
+    timeLabel: { fr: "Aujourd'hui • 19:00", ar: "اليوم • 19:00", en: "Today • 19:00" },
+    stadium: "Stade de Radès",
+    round: { fr: "Derby de Tunis", ar: "ديربي العاصمة", en: "Tunis Derby" },
+    sources: [
+      {
+        name: { fr: "Avant-match", ar: "بطاقة اللقاء", en: "Preview" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Le derby de la capitale approche.", ar: "ديربي العاصمة على الأبواب.", en: "The capital derby is coming up." }
+      }
+    ]
+  },
+  {
+    id: "m-104",
+    sport: "football",
+    sportLabel: { fr: "Football", ar: "كرة القدم", en: "Football" },
+    league: "SERIE A",
+    home: "Lazio",
+    away: "Lecce",
+    homeCode: "LAZ",
+    awayCode: "LEC",
+    homeLogo: "https://crests.football-data.org/110.png",
+    awayLogo: "https://crests.football-data.org/5890.png",
+    colors: ["#0284c7", "#ea580c"],
+    status: "live",
+    score: "3 - 0",
+    timeLabel: { fr: "81' • En direct", ar: "81' • مباشر", en: "81' • Live" },
+    stadium: "Stadio Olimpico",
+    round: { fr: "Journée 13", ar: "الجولة 13", en: "Matchday 13" },
+    sources: [
+      {
+        name: { fr: "Centre des scores", ar: "مركز النتائج", en: "Scoreboard" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Avantage net à domicile en fin de match.", ar: "تقدم واضح لصاحب الأرض في الدقائق الأخيرة.", en: "Clear home lead late in the match." }
+      }
+    ]
+  },
+  {
+    id: "m-105",
+    sport: "football",
+    sportLabel: { fr: "Football", ar: "كرة القدم", en: "Football" },
+    league: "BUNDESLIGA",
+    home: "Bayer Leverkusen",
+    away: "SC Paderborn 07",
+    homeCode: "B04",
+    awayCode: "SCP",
+    homeLogo: "https://crests.football-data.org/3.png",
+    awayLogo: "https://crests.football-data.org/90.png",
+    colors: ["#b91c1c", "#1d4ed8"],
+    status: "replay",
+    score: "4 - 2",
+    timeLabel: { fr: "Terminé • Replay", ar: "انتهت • مسجّلة", en: "FT • Replay" },
+    stadium: "BayArena",
+    round: { fr: "Archives", ar: "الأرشيف", en: "Archive" },
+    sources: [
+      {
+        name: { fr: "Résumé du match", ar: "ملخص المباراة", en: "Match Summary" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Six buts inscrits dans cette rencontre.", ar: "ستة أهداف سُجلت في هذه المواجهة.", en: "Six goals scored in this fixture." }
+      }
+    ]
+  },
+  {
+    id: "m-201",
+    sport: "basketball",
+    sportLabel: { fr: "Basketball", ar: "كرة السلة", en: "Basketball" },
+    league: "NBA",
+    home: "Boston Celtics",
+    away: "LA Lakers",
+    homeCode: "BOS",
+    awayCode: "LAL",
+    homeLogo: "",
+    awayLogo: "",
+    colors: ["#15803d", "#7e22ce"],
+    status: "live",
+    score: "98 - 94",
+    timeLabel: { fr: "Q4 • 03:42", ar: "الربع 4 • 03:42", en: "Q4 • 03:42" },
+    stadium: "TD Garden",
+    round: { fr: "Saison régulière", ar: "الموسم الاعتيادي", en: "Regular Season" },
+    sources: [
+      {
+        name: { fr: "Tableau des scores", ar: "لوحة النتيجة", en: "Scoreboard" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Fin de match serrée dans le 4e quart-temps.", ar: "نهاية متقاربة في الربع الرابع.", en: "Tight finish in the 4th quarter." }
+      }
+    ]
+  },
+  {
+    id: "m-301",
+    sport: "handball",
+    sportLabel: { fr: "Handball", ar: "كرة اليد", en: "Handball" },
+    league: "EHF CHAMPIONS LEAGUE",
+    home: "Barça Handbol",
+    away: "Paris Saint-Germain",
+    homeCode: "FCB",
+    awayCode: "PSG",
+    homeLogo: "",
+    awayLogo: "",
+    colors: ["#991b1b", "#1e3a8a"],
+    status: "live",
+    score: "27 - 25",
+    timeLabel: { fr: "2e MT • 49'", ar: "الشوط 2 • 49'", en: "2nd Half • 49'" },
+    stadium: "Palau Blaugrana",
+    round: { fr: "Phase de groupes", ar: "دور المجموعات", en: "Group Stage" },
+    sources: [
+      {
+        name: { fr: "Suivi en direct", ar: "متابعة مباشرة", en: "Live Tracker" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Rythme élevé en deuxième mi-temps.", ar: "نسق مرتفع في الشوط الثاني.", en: "High pace in the second half." }
+      }
+    ]
+  },
+  {
+    id: "m-401",
+    sport: "tennis",
+    sportLabel: { fr: "Tennis", ar: "التنس", en: "Tennis" },
+    league: "ATP FINALS",
+    home: "Carlos Alcaraz",
+    away: "Jannik Sinner",
+    homeCode: "ALC",
+    awayCode: "SIN",
+    homeLogo: "",
+    awayLogo: "",
+    colors: ["#0369a1", "#c2410c"],
+    status: "live",
+    score: "6-4, 5-6",
+    timeLabel: { fr: "Set 2 • En direct", ar: "المجموعة 2 • مباشر", en: "Set 2 • Live" },
+    stadium: "Inalpi Arena",
+    round: { fr: "Demi-finale", ar: "نصف النهائي", en: "Semifinal" },
+    sources: [
+      {
+        name: { fr: "Score par set", ar: "نتيجة المجموعات", en: "Set Score" },
+        type: "scoreboard",
+        url: "",
+        note: { fr: "Échanges intenses sur surface rapide.", ar: "تبادل قوي للنقاط على أرضية سريعة.", en: "Intense rallies on hard court." }
+      }
+    ]
+  }
+];

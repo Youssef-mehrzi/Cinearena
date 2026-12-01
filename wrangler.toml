@@ -1,5 +1,3 @@
-```toml
-name = "arena-live-api"
-main = "index.js"
+name = "cinearena"
+main = "worker.js"
 compatibility_date = "2026-11-21"
-```

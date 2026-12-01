@@ -1,4 +1,4 @@
 window.ARENA_CONFIG = {
-  workerUrl: "https://arena-live.mehrziyoussef0@gmail.com.workers.dev",
+  workerUrl: "https://arenalive.dpdns.org",
   refreshMs: 60000
 };

@@ -1,4 +1,4 @@
-```javascript
-window.ARENA_API_URL =
-    "https://red-art-4663.youssefmehrzi666.workers.dev/";
-```
+window.ARENA_CONFIG = {
+  workerUrl: "https://arena-live.mehrziyoussef0@gmail.com.workers.dev",
+  refreshMs: 60000
+};

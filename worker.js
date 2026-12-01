@@ -1,7 +1,7 @@
 const DEFAULT_ALLOWED_ORIGINS = [
   "https://arenalive.dpdns.org",
   "https://www.arenalive.dpdns.org",
-  "https://youssef-tito.github.io",
+  "https://Youssef-mehrzi.github.io",
   "http://localhost:3000",
   "http://127.0.0.1:5500"
 ];

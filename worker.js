@@ -34,6 +34,43 @@ function isValidDate(dateStr) {
   return typeof dateStr === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
 }
 
+async function fetchMatches(dateStr, env) {
+  // إذا كان لديك رابط API أو مفتاح في Runtime variables and secrets:
+  // مثلاً: env.MATCHES_API_URL و env.MATCHES_API_KEY
+  if (!env || !env.MATCHES_API_URL) {
+    return {
+      date: dateStr,
+      total: 0,
+      quota: null,
+      matches: []
+    };
+  }
+
+  const endpoint = new URL(env.MATCHES_API_URL);
+  endpoint.searchParams.set("date", dateStr);
+
+  const headers = { Accept: "application/json" };
+  if (env.MATCHES_API_KEY) {
+    headers["Authorization"] = `Bearer ${env.MATCHES_API_KEY}`;
+    headers["x-api-key"] = env.MATCHES_API_KEY;
+  }
+
+  const res = await fetch(endpoint.toString(), { headers });
+  if (!res.ok) {
+    throw new Error(`Upstream API error: ${res.status}`);
+  }
+
+  const data = await res.json();
+  const matches = Array.isArray(data.matches) ? data.matches : [];
+
+  return {
+    date: dateStr,
+    total: typeof data.total === "number" ? data.total : matches.length,
+    quota: data.quota ?? null,
+    matches
+  };
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = buildCorsHeaders(request, env);
@@ -52,21 +89,20 @@ export default {
       );
     }
 
-    // هنا يحافظ الـ Worker على منطق جلب البيانات وإرجاع نفس البنية:
-    // { date, total, quota, matches: [...] }
-    if (typeof env.fetchMatchesForDate === "function") {
-      const payload = await env.fetchMatchesForDate(dateParam);
+    try {
+      const payload = await fetchMatches(dateParam, env);
       return new Response(JSON.stringify(payload), { status: 200, headers: corsHeaders });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({
+          date: dateParam,
+          total: 0,
+          quota: null,
+          matches: [],
+          error: err instanceof Error ? err.message : "Failed to fetch matches"
+        }),
+        { status: 502, headers: corsHeaders }
+      );
     }
-
-    return new Response(
-      JSON.stringify({
-        date: dateParam,
-        total: 0,
-        quota: null,
-        matches: []
-      }),
-      { status: 200, headers: corsHeaders }
-    );
   }
 };

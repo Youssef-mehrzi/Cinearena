@@ -506,12 +506,3 @@ function forceRefreshCurrentMatches() {
     forceRefresh: true
   });
 }
-(function () {
-  const instaUrl = window.ARENA_CONFIG?.socials?.instagram || "https://www.instagram.com/arena.live123/";
-  const instaEl = document.getElementById("arena-instagram-link");
-  if (instaEl) {
-    instaEl.setAttribute("href", instaUrl);
-    instaEl.setAttribute("target", "_blank");
-    instaEl.setAttribute("rel", "noopener noreferrer");
-  }
-})();

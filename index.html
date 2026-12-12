@@ -6763,5 +6763,135 @@ box.appendChild(fragment);
   };
 })();
 </script>
+  <script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "arena_live_disclaimer_accepted_v1";
+
+  // إذا وافق الزائر مسبقاً في هذا المتصفح، لا نعدّبوه كل لحظة
+  if (localStorage.getItem(STORAGE_KEY) === "1") {
+    return;
+  }
+
+  function createDisclaimerModal() {
+    // قفل التمرير مؤقتاً حتى يوافق الزائر
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const overlay = document.createElement("div");
+    overlay.id = "arena-disclaimer-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "arena-disclaimer-title");
+
+    Object.assign(overlay.style, {
+      position: "fixed",
+      inset: "0",
+      zIndex: "999999",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "16px",
+      background: "rgba(8, 6, 20, 0.88)",
+      backdropFilter: "blur(8px)",
+      fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+      direction: "rtl"
+    });
+
+    const box = document.createElement("div");
+    Object.assign(box.style, {
+      width: "100%",
+      maxWidth: "500px",
+      background: "#140f2d",
+      border: "1px solid rgba(168, 85, 247, 0.35)",
+      borderRadius: "16px",
+      padding: "22px",
+      color: "#f8fafc",
+      boxShadow: "0 20px 60px rgba(0, 0, 0, 0.65)"
+    });
+
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:rgba(168,85,247,0.2);color:#c084fc;font-weight:800;font-size:15px;">18+</span>
+        <h2 id="arena-disclaimer-title" style="margin:0;font-size:18px;font-weight:700;color:#ffffff;">
+          تنبيه وشروط الدخول إلى Arena Live
+        </h2>
+      </div>
+
+      <p style="margin:0 0 12px;font-size:13.5px;line-height:1.7;color:#cbd5e1;">
+        بدخولك واستخدامك لموقع <strong>Arena Live</strong>، فإنك تقرّ وتوافق على النقاط التالية:
+      </p>
+
+      <ul style="margin:0 0 16px;padding-right:18px;font-size:13px;line-height:1.75;color:#e2e8f0;">
+        <li style="margin-bottom:8px;">
+          <strong>مسؤولية الإشهارات والمصادر الخارجية:</strong> الموقع غير مسؤول تماماً عن أي إشهارات أو بنرات أو روابط خارجية قد تظهر من خلال مصادر البث أو المشغّلات.
+        </li>
+        <li>
+          <strong>تنويه المحتوى (+18):</strong> قد يتضمن الموقع أو بعض المصادر المعروضة أفلاماً أو مسلسلات أو مشاهد غير مناسبة للقُصّر (فوق 18 سنة)، وتقع مسؤولية المشاهدة على عاتق المستخدم وحده.
+        </li>
+      </ul>
+
+      <label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;background:rgba(14,11,39,0.9);border:1px solid rgba(255,255,255,0.08);cursor:pointer;margin-bottom:16px;font-size:13px;line-height:1.55;color:#f1f5f9;">
+        <input id="arena-agree-checkbox" type="checkbox" style="margin-top:3px;width:16px;height:16px;accent-color:#8b5cf6;cursor:pointer;" />
+        <span>
+          أقرّ بأن عمري 18 سنة فما فوق، وأوافق على أن الموقع غير مسؤول عن الإشهارات أو المحتوى المخصص للكبار (+18).
+        </span>
+      </label>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button
+          id="arena-decline-btn"
+          type="button"
+          style="padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#cbd5e1;font-size:13px;font-weight:600;cursor:pointer;"
+        >
+          خروج
+        </button>
+        <button
+          id="arena-accept-btn"
+          type="button"
+          disabled
+          style="padding:10px 20px;border-radius:10px;border:0;background:#6d4aff;color:#ffffff;font-size:13.5px;font-weight:700;cursor:not-allowed;opacity:0.45;"
+        >
+          موافق ومتابعة
+        </button>
+      </div>
+    `;
+
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    const checkbox = box.querySelector("#arena-agree-checkbox");
+    const acceptBtn = box.querySelector("#arena-accept-btn");
+    const declineBtn = box.querySelector("#arena-decline-btn");
+
+    checkbox.addEventListener("change", () => {
+      const checked = checkbox.checked;
+      acceptBtn.disabled = !checked;
+      acceptBtn.style.cursor = checked ? "pointer" : "not-allowed";
+      acceptBtn.style.opacity = checked ? "1" : "0.45";
+    });
+
+    acceptBtn.addEventListener("click", () => {
+      if (!checkbox.checked) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, "1");
+      } catch (_) {}
+      overlay.remove();
+      document.body.style.overflow = prevOverflow || "";
+    });
+
+    declineBtn.addEventListener("click", () => {
+      window.location.replace("https://www.google.com");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createDisclaimerModal);
+  } else {
+    createDisclaimerModal();
+  }
+})();
+</script>
 </body>
 </html>

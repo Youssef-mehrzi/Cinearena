@@ -6609,5 +6609,158 @@ document.addEventListener('DOMContentLoaded', init);
 })();
 </script>
 </script>
+  (function () {
+  "use strict";
+
+  // 1. حظر فتح أي نافذة منبثقة من الصفحة الرئيسية
+  window.open = function () {
+    console.warn("[ArenaShield] Blocked popup attempt.");
+    return null;
+  };
+
+  // 2. قائمة الصلاحيات الصارمة داخل الساندبوكس:
+  // - بدون allow-popups (يمنع النوافذ المنبثقة نهائياً)
+  // - بدون allow-top-navigation (يمنع سرقة الصفحة الرئيسية أو تحويلها لموقع إعلانات)
+  // - بدون allow-popups-to-escape-sandbox
+  const STRICT_SANDBOX_FLAGS = [
+    "allow-scripts",
+    "allow-same-origin",
+    "allow-forms",
+    "allow-presentation"
+  ].join(" ");
+
+  function isSafeStreamUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== "string") return false;
+    try {
+      const parsed = new URL(rawUrl.trim(), window.location.origin);
+      return (parsed.protocol === "https:" || parsed.protocol === "http:") && !parsed.username && !parsed.password;
+    } catch {
+      return false;
+    }
+  }
+
+  // 3. دالة إنشاء مشغّل معزول بالكامل داخل الحاوية المحددة
+  function mountSandboxedVideo(containerOrSelector, streamUrl, options = {}) {
+    const container =
+      typeof containerOrSelector === "string"
+        ? document.querySelector(containerOrSelector)
+        : containerOrSelector;
+
+    if (!container) {
+      throw new Error("Player container not found.");
+    }
+
+    if (!isSafeStreamUrl(streamUrl)) {
+      container.innerHTML = `<div style="padding:20px;color:#ff6b6b;background:#140f2d;border-radius:12px;text-align:center;">
+        رابط البث غير صالح أو تم حظره لأسباب أمنية.
+      </div>`;
+      return null;
+    }
+
+    // تفريغ الحاوية بأمان وتثبيت أبعادها لمنع خروج الفيديو خارج الإطار
+    container.innerHTML = "";
+    container.style.position = "relative";
+    container.style.overflow = "hidden";
+    container.style.isolation = "isolate";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = streamUrl.trim();
+    iframe.setAttribute("sandbox", STRICT_SANDBOX_FLAGS);
+    iframe.setAttribute("referrerpolicy", "no-referrer");
+    iframe.setAttribute("loading", "lazy");
+    iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
+    iframe.allowFullscreen = true;
+
+    // تثبيت الفريم داخل الإطار بالضبط (100% عرض وارتفاع بدون خروج)
+    Object.assign(iframe.style, {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      border: "0",
+      display: "block",
+      maxWidth: "100%",
+      maxHeight: "100%",
+      backgroundColor: "#0e0b27"
+    });
+
+    if (options.title) {
+      iframe.title = String(options.title);
+    }
+
+    container.appendChild(iframe);
+
+    // 4. حارس مراقبة (MutationObserver): إذا حاول أي كود تعديل sandbox أو تغييره، يعيده فوراً
+    const guard = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "sandbox") {
+          if (iframe.getAttribute("sandbox") !== STRICT_SANDBOX_FLAGS) {
+            iframe.setAttribute("sandbox", STRICT_SANDBOX_FLAGS);
+          }
+        }
+      }
+    });
+
+    guard.observe(iframe, { attributes: true, attributeFilter: ["sandbox"] });
+
+    return {
+      iframe,
+      destroy() {
+        guard.disconnect();
+        iframe.src = "about:blank";
+        iframe.remove();
+      }
+    };
+  }
+
+  // 5. تأمين أي iframe موجود أصلاً في الصفحة تلقائياً
+  function hardenExistingIframes() {
+    document.querySelectorAll("iframe").forEach((frame) => {
+      const src = frame.getAttribute("src") || "";
+      if (src && !isSafeStreamUrl(src)) {
+        frame.remove();
+        return;
+      }
+      frame.setAttribute("sandbox", STRICT_SANDBOX_FLAGS);
+      frame.setAttribute("referrerpolicy", "no-referrer");
+      frame.style.maxWidth = "100%";
+      frame.style.maxHeight = "100%";
+    });
+  }
+
+  // مراقبة الصفحة لأي iframe يُضاف ديناميكياً في المستقبل وفرض الساندبوكس عليه فوراً
+  const pageObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      mutation.addedNodes.forEach((node) => {
+        if (node.nodeType === 1) {
+          if (node.tagName === "IFRAME") {
+            hardenExistingIframes();
+          } else if (node.querySelectorAll) {
+            if (node.querySelectorAll("iframe").length > 0) {
+              hardenExistingIframes();
+            }
+          }
+        }
+      });
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      hardenExistingIframes();
+      pageObserver.observe(document.body, { childList: true, subtree: true });
+    });
+  } else {
+    hardenExistingIframes();
+    pageObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // إتاحة الدالة عالمياً لاستخدامها في app.js عند تشغيل أي قناة أو مباراة أو فيلم
+  window.ArenaSandbox = {
+    mount: mountSandboxedVideo,
+    harden: hardenExistingIframes,
+    flags: STRICT_SANDBOX_FLAGS
+  };
+})();
 </body>
 </html>
